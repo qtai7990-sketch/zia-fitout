@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>«Документы 1» · Жуковский — оснащение и запуск центра</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230e7c6b'/%3E%3Cpath d='M7 29 16 11 25 29Z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M29 14.5 32 12v17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Дашборд: слева параметры и итоги (закреплены), справа четыре вкладки. На широком экране страница не прокручивается — прокручивается только содержимое вкладки. */
+:root {
+  --bg: #eef2f4; --surface: #ffffff; --surface-2: #f6f8f9; --surface-3: #edf1f3;
+  --ink: #0f1a1f; --ink-2: #334155; --muted: #5b6b78;
+  --line: #d5dde3; --line-2: #e6ebef;
+  --brand: #0e7c6b; --brand-strong: #073f37; --brand-soft: #e3f3ef; --on-brand: #ffffff;
+  --warn-bg: #fef3c7; --warn-ink: #78350f; --warn-line: #f2c94c;
+  --bad-bg: #fde2e1; --bad-ink: #8a1c1c; --bad-line: #f19a98;
+  --m-warn: #c98a04; --m-bad: #c9302c;
+  --c-own: #0e7c6b; --c-bank: #1c5fa8; --c-notary: #b45309; --c-senior: #5b6b78; --c-free: #d5dde3; --on-chip: #ffffff;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --aisle: #e3f3ef; --flow: #0e7c6b;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --bg: #0c1519; --surface: #14222a; --surface-2: #1a2b34; --surface-3: #22353f;
+    --ink: #e8eef1; --ink-2: #b9c6cd; --muted: #8fa0ab;
+    --line: #2c404a; --line-2: #22343d;
+    --brand: #5cc9b3; --brand-strong: #cdeee6; --brand-soft: #123430; --on-brand: #06302a;
+    --warn-bg: #3a2a0b; --warn-ink: #f2c46b; --warn-line: #6b4e12;
+    --bad-bg: #3d1515; --bad-ink: #f3a3a1; --bad-line: #7a2a2a;
+    --m-warn: #e0a93a; --m-bad: #eb6263;
+    --c-own: #2aa893; --c-bank: #5a98dc; --c-notary: #d08a2e; --c-senior: #8a99a8; --c-free: #2c404a; --on-chip: #0c1519;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+    --aisle: #123430; --flow: #5cc9b3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1519; --surface: #14222a; --surface-2: #1a2b34; --surface-3: #22353f;
+  --ink: #e8eef1; --ink-2: #b9c6cd; --muted: #8fa0ab;
+  --line: #2c404a; --line-2: #22343d;
+  --brand: #5cc9b3; --brand-strong: #cdeee6; --brand-soft: #123430; --on-brand: #06302a;
+  --warn-bg: #3a2a0b; --warn-ink: #f2c46b; --warn-line: #6b4e12;
+  --bad-bg: #3d1515; --bad-ink: #f3a3a1; --bad-line: #7a2a2a;
+  --m-warn: #e0a93a; --m-bad: #eb6263;
+  --c-own: #2aa893; --c-bank: #5a98dc; --c-notary: #d08a2e; --c-senior: #8a99a8; --c-free: #2c404a; --on-chip: #0c1519;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --aisle: #123430; --flow: #5cc9b3;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+h2, h3 { margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 18px; font-weight: 650; }
+h3 { font-size: 14px; font-weight: 650; }
+.num, td.r, th.r { font-variant-numeric: tabular-nums; }
+
+/* ---------- шапка ---------- */
+.top { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.logo { width: 34px; height: 34px; flex: none; }
+.logo rect { fill: var(--brand); }
+.logo path { stroke: var(--on-brand); }
+.brand b { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.top .sep { width: 1px; height: 24px; background: var(--line); }
+.top .ttl { font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .meta { margin-left: auto; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.icon-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; height: 32px; padding: 0 10px; font-size: 12.5px; color: var(--ink-2); }
+.icon-btn:hover { background: var(--surface-2); }
+
+/* ---------- раскладка ---------- */
+.dash { display: grid; grid-template-columns: 372px minmax(0, 1fr); height: calc(100vh - 56px); height: calc(100dvh - 56px); }
+.side { overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); padding: 12px 16px 8px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+@media (min-width: 1101px) and (max-height: 940px) { .ins li:nth-child(3) { display: none; } }
+.work { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+/* ---------- левая колонка ---------- */
+.gh { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.gh span, .gh b { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.gh b { color: var(--ink); font-weight: 650; }
+.sc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; background: var(--surface-3); border-radius: 10px; }
+.sc button { border: 0; background: transparent; border-radius: 8px; padding: 5px 4px; line-height: 1.2; font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.sc button small { display: block; font-weight: 450; font-size: 11.5px; color: var(--muted); }
+.sc button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.sc button[aria-pressed="true"] small { color: var(--brand); }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.st { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 3px 3px 9px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface-2); min-height: 36px; }
+.st-l { font-size: 12px; line-height: 1.2; color: var(--ink-2); }
+.st-l i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+.st-c { display: flex; align-items: center; flex: none; }
+.st-c button { width: 23px; height: 28px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; font-size: 15px; line-height: 1; color: var(--ink-2); padding: 0; }
+.st-c button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+.st-c button:disabled { opacity: 0.35; cursor: default; }
+.st-c output { min-width: 21px; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.row label { font-size: 12px; color: var(--ink-2); }
+.row select { flex: 1; min-width: 0; max-width: 230px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 0 8px; font-size: 12.5px; }
+.rng { display: block; margin-top: 4px; }
+.rng .row { font-size: 12px; color: var(--ink-2); }
+.rng output { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rng input { width: 100%; margin: 2px 0 0; accent-color: var(--brand); height: 18px; }
+.res { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.hero span { font-size: 12px; color: var(--muted); }
+.hero b { display: block; font-size: 40px; line-height: 1.05; font-weight: 650; letter-spacing: -0.02em; margin: 2px 0 3px; }
+.hero small { display: block; font-size: 12px; color: var(--ink-2); }
+.kpi2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kpi2 > div { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; }
+.kpi2 span { display: block; font-size: 11.5px; color: var(--muted); }
+.kpi2 b { display: block; font-size: 19px; font-weight: 650; line-height: 1.25; }
+.kpi2 small { font-size: 11.5px; color: var(--muted); }
+.meter .row span { font-size: 12px; color: var(--muted); }
+.meter .row b { font-size: 13px; }
+.mt { position: relative; height: 10px; border-radius: 5px; background: var(--brand-soft); margin: 4px 0 3px; overflow: hidden; }
+.mt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--brand); transition: width .2s; }
+.mt i.warn { background: var(--m-warn); }
+.mt i.bad { background: var(--m-bad); }
+.meter small { font-size: 11.5px; color: var(--muted); }
+.ins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.ins li { font-size: 12px; line-height: 1.35; padding: 5px 8px 5px 9px; border-left: 3px solid var(--brand); background: var(--brand-soft); border-radius: 0 6px 6px 0; color: var(--ink); }
+.ins li.warn { border-color: var(--m-warn); background: var(--warn-bg); color: var(--warn-ink); }
+.ins li.bad { border-color: var(--m-bad); background: var(--bad-bg); color: var(--bad-ink); }
+.ins li b { font-weight: 650; }
+.lnk { border: 0; background: none; padding: 0; color: var(--muted); font-size: 12px; font-weight: 450; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 2px; }
+.lnk:hover { color: var(--brand); }
+
+/* ---------- вкладки ---------- */
+.tabs { display: flex; gap: 2px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line); flex: none; overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 14px 14px 12px; font-weight: 600; font-size: 13.5px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand); }
+.panel { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 28px; }
+.ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; height: 34px; padding: 0 12px; font-size: 13px; font-weight: 550; color: var(--ink-2); white-space: nowrap; }
+.btn:hover { border-color: var(--brand); color: var(--brand); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.btn.primary:hover { filter: brightness(1.08); color: var(--on-brand); }
+.seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--surface-3); gap: 2px; }
+.seg button { border: 0; background: none; border-radius: 6px; height: 30px; padding: 0 10px; font-size: 12.5px; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.seg-l { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.fine { font-size: 12px; color: var(--muted); margin: 12px 0 0; max-width: 110ch; }
+
+/* ---------- смета ---------- */
+table { border-collapse: collapse; width: 100%; }
+.est { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.est th, .est td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.est thead th { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2); }
+.est .r { text-align: right; white-space: nowrap; }
+.est tr.blk td { background: var(--surface-2); font-weight: 650; cursor: pointer; }
+.est tr.blk td:first-child { font-size: 14px; }
+.est tr.blk small { display: block; font-weight: 450; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.est tr.sec td { cursor: pointer; font-weight: 550; }
+.est tr.sec td:first-child { padding-left: 34px; }
+.est tr.it td { font-size: 13px; color: var(--ink-2); }
+.est tr.it td:first-child { padding-left: 58px; }
+.est tr.it.off td { color: var(--muted); }
+.est tr.it.off td:not(:first-child) { text-decoration: line-through; text-decoration-color: var(--line); }
+.est tr.it small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.est tr.calc td:first-child { padding-left: 34px; }
+.est tr.calc.off td { color: var(--muted); }
+.est tr.calc small { display: block; font-size: 12px; color: var(--muted); font-weight: 450; }
+.est tfoot td { font-weight: 700; font-size: 15px; background: var(--brand-soft); border-bottom: 0; }
+.chev { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; }
+[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 0 5px; border-radius: 4px; background: var(--surface-3); color: var(--muted); margin-left: 6px; vertical-align: 1px; text-transform: lowercase; }
+.tag.opt { background: var(--warn-bg); color: var(--warn-ink); }
+.share { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.share i { display: block; width: 70px; height: 6px; border-radius: 3px; background: var(--brand-soft); overflow: hidden; }
+.share i b { display: block; height: 100%; background: var(--brand); border-radius: 3px; }
+.est input[type="checkbox"] { accent-color: var(--brand); margin: 0 6px 0 0; vertical-align: -2px; }
+.excl { margin-top: 12px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: var(--r); font-size: 13px; color: var(--ink-2); }
+.excl b { color: var(--ink); }
+
+/* ---------- план ---------- */
+.chartbox { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+#planChart { display: block; width: 100%; height: auto; margin-top: 6px; }
+#planChart .grid { stroke: var(--line-2); stroke-width: 1; }
+#planChart .ax { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+#planChart .lb { fill: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+#planChart .lb2 { fill: var(--muted); font-size: 11px; }
+#planChart .val { fill: var(--ink); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#planChart rect.sg, #planChart path.sg { cursor: default; }
+#planChart .sg:hover, #planChart .sg:focus { opacity: 0.82; outline: none; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px; padding: 6px 9px; border-radius: 6px; white-space: nowrap; z-index: 5; box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); }
+.tip b { font-weight: 650; }
+.pt { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.pt th, .pt td { padding: 8px 12px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+.pt thead th { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2); }
+.pt thead th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 450; }
+.pt .r { text-align: right; white-space: nowrap; }
+.pt td i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.pt tr.grp td { cursor: pointer; font-weight: 600; }
+.pt td small { display: block; font-weight: 450; font-size: 12px; color: var(--muted); }
+.pt tr.sub td { font-size: 12.5px; color: var(--ink-2); }
+.pt tr.sub td:first-child { padding-left: 46px; }
+.pt tfoot td { font-weight: 700; background: var(--brand-soft); border-bottom: 0; }
+.pt tfoot tr.opx td { background: var(--surface-2); font-weight: 600; font-size: 13px; }
+
+/* ---------- планировка ---------- */
+.lay { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.plan-card { padding: 12px 12px 10px; }
+.plan-card svg { display: block; width: 100%; height: auto; }
+.pl-room { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+.pl-zone { fill: var(--surface-2); }
+.pl-aisle { fill: var(--aisle); }
+.pl-res { fill: none; stroke: var(--m-bad); stroke-width: 1; stroke-dasharray: 3 3; opacity: .6; }
+.pl-col { fill: var(--ink-2); }
+.pl-stairs { fill: var(--surface-3); stroke: var(--line); }
+.pl-step { stroke: var(--line); stroke-width: 1; }
+.pl-bench { fill: var(--surface-3); stroke: var(--muted); stroke-width: 1; }
+.pl-desk { stroke: none; }
+.pl-desk.own { fill: var(--c-own); } .pl-desk.bank { fill: var(--c-bank); } .pl-desk.notary { fill: var(--c-notary); } .pl-desk.senior { fill: var(--c-senior); }
+.pl-desk.free { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.pl-t { font-size: 10px; font-weight: 650; text-anchor: middle; fill: var(--on-chip); font-variant-numeric: tabular-nums; }
+.pl-t.free { fill: var(--muted); }
+.pl-st { fill: var(--ink-2); } .pl-vis { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.pl-wall { stroke: var(--ink-2); stroke-width: 3; }
+.pl-door { fill: none; stroke: var(--muted); stroke-width: 1; }
+.pl-board { fill: var(--ink); }
+.pl-furn { fill: var(--surface-3); stroke: var(--muted); stroke-width: 1; }
+.pl-pole { fill: var(--m-warn); }
+.pl-l { font-size: 10.5px; fill: var(--muted); }
+.pl-l.mid { text-anchor: middle; }
+.pl-l.strong { font-weight: 700; fill: var(--ink-2); letter-spacing: .04em; }
+.pl-fl { fill: none; stroke: var(--flow); stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; }
+.pl-ah { fill: var(--flow); }
+.pl-fl-l { font-size: 10.5px; font-weight: 650; fill: var(--brand); }
+.pl-dim { stroke: var(--muted); stroke-width: 1; }
+.plan-leg { margin-top: 8px; padding: 0 4px; }
+.chain { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: c; }
+.chain li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 11px; font-size: 12.5px; line-height: 1.35; }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); color: var(--brand); font-weight: 700; font-size: 14px; }
+.chain li b { display: block; font-size: 13px; margin-bottom: 2px; }
+.chain li span { display: block; color: var(--ink-2); }
+.chain li small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.chain li.up { border-color: var(--brand); background: var(--brand-soft); }
+.buf { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); padding: 10px 12px; border-left: 3px solid var(--brand); background: var(--surface); border-radius: 0 var(--r) var(--r) 0; }
+.buf b { color: var(--ink); }
+.dep { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.dec { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dec li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 12px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.dec li b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+.dec li .ln { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line-2); font-size: 12px; color: var(--muted); }
+.dec li .ln b { display: inline; font-size: 12px; color: var(--ink-2); margin: 0; font-variant-numeric: tabular-nums; }
+.views { margin-top: 16px; }
+.views summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--brand); padding: 8px 0; list-style: none; }
+.views summary::-webkit-details-marker { display: none; }
+.views summary::before { content: "▸ "; }
+.views[open] summary::before { content: "▾ "; }
+.vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.vgrid figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.vgrid img { display: block; width: 100%; height: auto; }
+.vgrid figcaption { padding: 7px 10px; font-size: 12px; color: var(--muted); }
+.vgrid figcaption b { color: var(--ink-2); }
+.vnote { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+/* ---------- согласования ---------- */
+.gantt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 0 6px; }
+.g-row { display: grid; grid-template-columns: 290px minmax(0, 1fr); align-items: center; min-height: 34px; }
+.g-row + .g-row { border-top: 1px solid var(--line-2); }
+.g-lab { padding: 5px 12px 5px 16px; font-size: 12.5px; line-height: 1.3; }
+.g-lab small { display: block; color: var(--muted); font-size: 11.5px; }
+.g-grp { padding: 9px 16px 3px; font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.g-tl { position: relative; align-self: stretch; min-height: 34px; margin-right: 16px; }
+.g-head .g-tl { height: 40px; }
+.g-m { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-2); font-size: 11.5px; color: var(--muted); padding: 3px 0 0 6px; }
+.g-m b { color: var(--ink-2); font-weight: 600; }
+.g-op { position: absolute; bottom: 3px; height: 15px; border-radius: 4px; font-size: 10.5px; line-height: 15px; padding: 0 6px; white-space: nowrap; overflow: hidden; background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.g-bar { position: absolute; top: 50%; height: 14px; transform: translateY(-50%); border-radius: 4px; display: flex; }
+.g-bar .mn { height: 100%; background: var(--brand); border-radius: 4px 0 0 4px; }
+.g-bar .mx { height: 100%; border-radius: 0 4px 4px 0; background: repeating-linear-gradient(135deg, var(--brand) 0 2px, var(--brand-soft) 2px 6px); }
+.g-bar.crit .mn { background: var(--m-bad); }
+.g-bar.crit .mx { background: repeating-linear-gradient(135deg, var(--m-bad) 0 2px, var(--bad-bg) 2px 6px); }
+.g-bar em { position: absolute; left: calc(100% + 4px); top: -1px; font-style: normal; font-size: 11px; color: var(--muted); white-space: nowrap; background: var(--surface); padding: 0 4px; border-radius: 3px; }
+.g-row.gr { min-height: 26px; }
+.g-row.gr .g-tl { min-height: 26px; }
+.g-row.gr .g-grp { padding: 7px 16px 2px; }
+.g-ms { position: absolute; top: 0; bottom: 0; pointer-events: none; }
+.g-ml { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-2); }
+.g-ms.line { border-left: 2px solid var(--m-warn); }
+.g-ms.band { background: color-mix(in srgb, var(--m-bad) 12%, transparent); border-left: 1px solid var(--m-bad); border-right: 1px solid var(--m-bad); }
+.g-ms.today { border-left: 2px dashed var(--ink-2); }
+.g-msl { position: absolute; top: 2px; font-size: 10.5px; font-weight: 650; white-space: nowrap; padding: 0 4px; border-radius: 3px; background: var(--surface); }
+.gleg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--ink-2); margin: 8px 2px 0; }
+.gleg span { display: inline-flex; align-items: center; gap: 6px; }
+.gleg i { display: inline-block; width: 22px; height: 10px; border-radius: 3px; }
+.crit-note { margin: 10px 0 0; padding: 9px 12px; font-size: 13px; border-left: 3px solid var(--m-bad); background: var(--bad-bg); color: var(--bad-ink); border-radius: 0 var(--r) var(--r) 0; }
+.qh { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 8px; }
+.qh span { font-size: 12.5px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.checks li label { display: flex; gap: 9px; align-items: flex-start; padding: 7px 10px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; font-size: 12.5px; line-height: 1.38; color: var(--ink-2); cursor: pointer; }
+.checks li input { margin-top: 2px; accent-color: var(--brand); flex: none; }
+.checks li b { color: var(--ink); }
+.checks li input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+
+/* ---------- 3D ---------- */
+.modal { position: fixed; inset: 0; background: rgb(5 10 13 / 0.72); display: grid; place-items: center; z-index: 20; padding: 24px; }
+.modal-box { position: relative; width: min(1400px, 100%); height: min(860px, 100%); background: #10181d; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgb(0 0 0 / 0.5); }
+.modal-box iframe { border: 0; width: 100%; height: 100%; display: block; }
+.modal-x { position: absolute; top: 10px; right: 10px; z-index: 2; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #3a4a55; background: rgb(16 24 29 / 0.9); color: #e8eef2; font-size: 13px; }
+.modal-a { position: absolute; top: 10px; right: 104px; z-index: 2; height: 34px; line-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #3a4a55; background: rgb(16 24 29 / 0.9); color: #e8eef2; font-size: 13px; text-decoration: none; }
+
+/* ---------- узкий экран: одна колонка, обычная прокрутка ---------- */
+@media (max-width: 1100px) {
+  .dash { display: block; height: auto; }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .panel { overflow: visible; }
+  .lay { grid-template-columns: 1fr; }
+  .top .ttl, .top .sep { display: none; }
+}
+@media (max-width: 760px) {
+  .top { padding: 0 12px; gap: 10px; }
+  .top .meta { display: none; }
+  .panel { padding: 14px 12px 24px; }
+  .chain { grid-template-columns: 1fr 1fr; }
+  .chain li:nth-child(2)::after { display: none; }
+  .checks, .vgrid { grid-template-columns: 1fr; }
+  .g-row { grid-template-columns: 150px minmax(0, 1fr); }
+  .g-lab small { display: none; }
+  .est th:nth-child(3), .est td:nth-child(3), .est th:nth-child(5), .est td:nth-child(5) { display: none; }
+  .est tr.it td:first-child { padding-left: 30px; }
+  .est tr.sec td:first-child { padding-left: 20px; }
+  .st-c button { width: 34px; height: 34px; }
+}
+@media print {
+  .dash { display: block; height: auto; }
+  .side { overflow: visible; border: 0; }
+  .tabs, .icon-btn, .tools, .lnk, .views summary { display: none; }
+  .panel { display: block !important; overflow: visible; break-before: page; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9"/><path d="M7 29 16 11 25 29Z" fill="none" stroke-width="3" stroke-linejoin="round"/><path d="M29 14.5 32 12v17" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Документы 1</b>
+  </span>
+  <span class="sep" aria-hidden="true"></span>
+  <span class="ttl">Центр в аэропорту Жуковский: оснащение и запуск</span>
+  <span class="meta">Предварительный расчёт · 29.11.2026</span>
+  <button type="button" class="icon-btn" id="theme" aria-label="Сменить тему">Тема</button>
+</header>
+
+<main class="dash">
+  <aside class="side" id="side" aria-label="Параметры и итоги">
+    <div>
+      <div class="gh">Сценарий <button type="button" class="lnk" id="reset">Сбросить параметры</button></div>
+      <div class="sc" role="group" aria-label="Сценарий" id="sc">
+        <button type="button" data-sc="open" aria-pressed="false">Открытие<small>6 столов</small></button>
+        <button type="button" data-sc="peak" aria-pressed="false">Пик<small>12 столов</small></button>
+        <button type="button" data-sc="full" aria-pressed="true">Весь зал<small>20 мест</small></button>
+      </div>
+    </div>
+    <div>
+      <div class="gh">2-й этаж · зал 2.101 <span id="seatsLbl"></span></div>
+      <div class="steps" id="steps2"></div>
+    </div>
+    <div>
+      <div class="gh">1-й этаж · посты <span id="agLbl"></span></div>
+      <div class="steps" id="steps1"></div>
+    </div>
+    <div class="row">
+      <label for="o-win">Окно оператора</label>
+      <select id="o-win">
+        <option value="tab">Планшет Lenovo 12,7″ — база</option>
+        <option value="nb">Ноутбук 15,6″ + Lenovo</option>
+        <option value="pc">Мини-ПК, монитор 24″ + Lenovo</option>
+        <option value="aio">Моноблок 27″ (Китай) + Lenovo</option>
+      </select>
+    </div>
+    <div>
+      <div class="gh">Аренда в месяц <b id="rentLbl"></b></div>
+      <label class="rng"><span class="row"><span>Точка 1-го этажа, 2 м² · ×3</span><output id="v-rPoint"></output></span><input type="range" id="r-rPoint" min="100000" max="300000" step="10000"></label>
+      <label class="rng"><span class="row"><span>Зал 2-го этажа, 133,7 м²</span><output id="v-rHall"></output></span><input type="range" id="r-rHall" min="250000" max="650000" step="10000"></label>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="hero"><span>CAPEX под ключ · <span id="scName"></span></span><b id="kCapex"></b><small id="kCapexSplit"></small></div>
+      <div class="kpi2">
+        <div><span>OPEX · январь</span><b id="kJan"></b><small id="kJanS"></small></div>
+        <div><span>OPEX · февраль</span><b id="kFeb"></b><small id="kFebS"></small></div>
+      </div>
+      <div class="meter">
+        <div class="row"><span>Одновременно в зале, предел 50</span><b id="kOcc"></b></div>
+        <div class="mt"><i id="occFill"></i></div>
+        <small id="occCap"></small>
+      </div>
+      <ul class="ins" id="ins"></ul>
+    </div>
+  </aside>
+
+  <section class="work">
+    <div class="tabs" role="tablist" aria-label="Разделы" id="tabs">
+      <button type="button" role="tab" id="t-capex" aria-controls="p-capex" aria-selected="true">Смета запуска (CAPEX)</button>
+      <button type="button" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">План на 3 месяца</button>
+      <button type="button" role="tab" id="t-layout" aria-controls="p-layout" aria-selected="false" tabindex="-1">Планировка и 3D-зал</button>
+      <button type="button" role="tab" id="t-road" aria-controls="p-road" aria-selected="false" tabindex="-1">Согласования и график работ</button>
+    </div>
+
+    <div class="panel" id="p-capex" role="tabpanel" aria-labelledby="t-capex" tabindex="0">
+      <div class="ph">
+        <div><h2>Смета запуска · <span id="capexScen"></span></h2><p class="sub">Оснащение двух этажей, инженерные работы и пусковой резерв. Цены с НДС. Строка блока раскрывает разделы, раздел — позиции.</p></div>
+        <div class="tools">
+          <span class="seg-l">Lenovo</span>
+          <span class="seg" role="group" aria-label="Версия планшета Lenovo" id="o-len">
+            <button type="button" data-v="g" aria-pressed="true">Idea Tab Pro</button>
+            <button type="button" data-v="cn" aria-pressed="false">Xiaoxin (Китай)</button>
+          </span>
+          <button type="button" class="btn" id="expAll">Развернуть всё</button>
+          <button type="button" class="btn primary" id="xlsCapex">Экспорт в Excel</button>
+        </div>
+      </div>
+      <table class="est" id="est"></table>
+      <div class="excl"><b>Не входит в смету.</b> Оборудование партнёров: планшеты банка (предоставляет банк), устройство оператора связи, техника нотариуса. Точки за рубежом: Душанбе и Ташкент.</div>
+      <p class="fine">Цены — ориентир по предложениям магазинов на 26–29.11.2026; перед закупкой запрашиваются коммерческие предложения, по работам — смета подрядчика после выезда на объект. Пометка «оценка» — цена без подтверждения магазином.</p>
+    </div>
+
+    <div class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan" tabindex="0" hidden>
+      <div class="ph">
+        <div><h2>План платежей: декабрь 2026 — февраль 2027</h2><p class="sub">Декабрь — подготовка и закупка под открытие; январь — работа на сценарии «Открытие» и дозаказ; февраль — сценарий «Пик».</p></div>
+        <div class="tools"><button type="button" class="btn primary" id="xlsPlan">Экспорт в Excel</button></div>
+      </div>
+      <div class="chartbox">
+        <div class="legend" id="planLeg"></div>
+        <svg id="planChart" role="img" aria-label="Платежи по месяцам с разбивкой по статьям; цифры — в таблице ниже"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <table class="pt" id="planTable"></table>
+      <p class="fine">ФОТ — по штатной модели от 20.11.2026: полная стоимость ставки с налогами; поток — 8 531 клиент в январе и 27 978 в феврале. Расходники закупаются на месяц вперёд. Оклады управления и распределение прибыли ведутся в финансовой модели и в план не входят.</p>
+    </div>
+
+    <div class="panel" id="p-layout" role="tabpanel" aria-labelledby="t-layout" tabindex="0" hidden>
+      <div class="ph">
+        <div><h2>Планировка зала 2.101 и постов 1-го этажа</h2><p class="sub">Расстановка «вариант C»: 15,95 × 8,45 м, столы 80 × 60 см, проходы 1,15 м. Схема в масштабе, цвет стола — роль.</p></div>
+        <div class="tools"><button type="button" class="btn primary" id="open3d">Открыть 3D-модель зала</button></div>
+      </div>
+      <div class="lay">
+        <div>
+          <div class="card plan-card"><div id="plan"></div><div class="legend plan-leg" id="planLegend"></div></div>
+          <h3 style="margin-top:16px">1-й этаж: буфер перед лестницей</h3>
+          <ol class="chain" id="chain"></ol>
+          <p class="buf" id="buf"></p>
+          <p class="dep" id="depLine"></p>
+        </div>
+        <div>
+          <h3>Инженерные решения по помещению</h3>
+          <ul class="dec" id="dec"></ul>
+        </div>
+      </div>
+      <details class="views" id="views">
+        <summary>Посмотреть углы обзора и высоту экранов из 3D-модели</summary>
+        <p class="vnote">Кадры первой редакции расстановки: на окнах мониторы 24″, роли столов — до выравнивания маршрута. Назначение — оценить обзор между оператором и клиентом и высоту экранов.</p>
+        <div class="vgrid">
+          <figure><img loading="lazy" src="office-top-3d.jpg" alt="Зал сверху без перспективы: лестница и скамьи слева, три ряда столов, техзона справа"><figcaption><b>Сверху, без перспективы.</b> Все расстояния в одном масштабе.</figcaption></figure>
+          <figure><img loading="lazy" src="office-view-3d.jpg" alt="Зал с верхней площадки лестницы в точных размерах, условные фигуры людей"><figcaption><b>С верхней площадки лестницы.</b> До табло на перегородке техзоны около 13 м.</figcaption></figure>
+          <figure><img loading="lazy" src="office-real-operator.jpg" alt="Вид из кресла оператора: монитор 24 дюйма закрывает клиента до плеч"><figcaption><b>Из кресла оператора, монитор 24″.</b> Клиент виден только поверх экрана. Визуализация по модели: люди и отделка условны.</figcaption></figure>
+          <figure><img loading="lazy" src="office-real-waiting.jpg" alt="Вид со скамьи ожидания вдоль прохода к табло"><figcaption><b>Со скамьи ожидания.</b> Табло частично закрыто стойкой питания — довод за второй экран у скамей.</figcaption></figure>
+          <figure><img loading="lazy" src="office-real-stairs.jpg" alt="Вид с лестницы: ряды столов, остекление справа, техзона и табло в глубине"><figcaption><b>С лестницы, стоя.</b> Визуализация по модели: номера дальних столов не читаются.</figcaption></figure>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel" id="p-road" role="tabpanel" aria-labelledby="t-road" tabindex="0" hidden>
+      <div class="ph">
+        <div><h2>Согласования и график работ</h2><p class="sub">Дорожная карта: аэропорт, пожарная безопасность, таможенная зона, поставки. Сроки типовые, подтверждаются аэропортом, подрядчиком и поставщиками.</p></div>
+      </div>
+      <div class="gantt" id="gantt"></div>
+      <div class="gleg">
+        <span><i style="background:var(--brand)"></i>минимальный срок</span>
+        <span><i style="background:repeating-linear-gradient(135deg,var(--brand) 0 2px,var(--brand-soft) 2px 6px)"></i>до максимального</span>
+        <span><i style="background:var(--m-bad)"></i>критический путь</span>
+        <span><i style="background:color-mix(in srgb,var(--m-bad) 12%,transparent);border-left:1px solid var(--m-bad);border-right:1px solid var(--m-bad);border-radius:0;width:12px"></i>22–25 янв — последняя отгрузка из Китая</span>
+        <span><i style="border-left:2px solid var(--m-warn);border-radius:0;width:10px"></i>6 фев — Китайский Новый год</span>
+        <span><i style="border-left:2px dashed var(--ink-2);border-radius:0;width:10px"></i>сегодня, 30 ноября</span>
+      </div>
+      <p class="crit-note" id="critNote"></p>
+      <div class="qh"><h3>Открытые вопросы</h3><span id="qCount"></span></div>
+      <ul class="checks" id="checks"></ul>
+      <p class="fine" id="basis"></p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="walk" hidden role="dialog" aria-modal="true" aria-label="3D-модель зала">
+  <div class="modal-box">
+    <a class="modal-a" href="zia-walk2.html" target="_blank" rel="noopener">На весь экран</a>
+    <button type="button" class="modal-x" id="walkX">Закрыть</button>
+    <iframe id="walkF" title="3D-модель зала: осмотреться и пройти по залу" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Цены за единицу, ₽ с НДС. s: 'w' — предложение магазина, 'e' — оценка ---------- */
+const PR = {
+  tab5:        { p: 72000, m: 'Samsung Galaxy Tab Active5 SM-X306B 6/128 5G: у поставщиков со счётом 72–75 тыс. ₽.', s: 'w' },
+  tabBudget:   { p: 24300, m: 'Например, Samsung Galaxy Tab A11+ 5G.', s: 'w' },
+  tabLenG:     { p: 30500, m: 'Lenovo Idea Tab Pro 12,7″, глобальная версия: русский язык, сервисы Google, Wi‑Fi; 28–33 тыс. ₽.', s: 'w' },
+  tabLenCn:    { p: 27100, m: 'Lenovo Xiaoxin Pad Pro 12,7″ (TB375FC), версия для Китая: 25 760 ₽ со стилусом и пошлина около 1 400 ₽.', s: 'w' },
+  penLenovo:   { p: 5000, m: '', s: 'e' },
+  caseLenovo:  { p: 2500, m: '', s: 'e' },
+  nfcReader:   { p: 9500, m: 'Например, ACS ACR1252U. Чтение паспорта — доработка программы.', s: 'w' },
+  kbBt:        { p: 3000, m: 'Беспроводной комплект, русская раскладка.', s: 'e' },
+  hubC:        { p: 2500, m: 'Зарядка планшета при подключённом сканере.', s: 'e' },
+  laptop:      { p: 52000, m: 'Например, Digma Pro Fortis M: Core i5, 16 ГБ, 512 ГБ, Windows 11 Pro. HP ProBook 450 G10 — 79–86 тыс. ₽.', s: 'w' },
+  nbLock:      { p: 1500, m: '', s: 'e' },
+  minipc:      { p: 26000, m: 'Intel N100, 16 ГБ, 500 ГБ, Windows 11 Pro.', s: 'w' },
+  monitor:     { p: 9500, m: '', s: 'w' },
+  arm:         { p: 3400, m: '', s: 'w' },
+  kbm:         { p: 2050, m: '', s: 'w' },
+  aioCn:       { p: 58000, m: 'Lecoo 27″, Ryzen 7, 16 ГБ, 512 ГБ: 4 000–4 700 юаней, доставка и пошлина.', s: 'e' },
+  winRu:       { p: 4690, m: 'Ключ Windows 11 Pro с русским языком.', s: 'w' },
+  upsSmall:    { p: 7190, m: '', s: 'w' },
+  scan2d:      { p: 9620, m: 'Например, Mertech T7821 P2D.', s: 'w' },
+  printerA4:   { p: 33750, m: 'Например, Pantum BP5100DW: 40 стр./мин, картридж на 15 000 стр.', s: 'w' },
+  mfp:         { p: 48700, m: 'Например, Pantum BM5100ADW.', s: 'w' },
+  kkt:         { p: 26900, m: 'Например, Эвотор 5i с приёмом карт.', s: 'w' },
+  fn:          { p: 14000, m: 'На 15 месяцев; на 36 месяцев — 20,4 тыс. ₽.', s: 'w' },
+  speaker:     { p: 10400, m: 'Для голосового переводчика в шумном зале.', s: 'w' },
+  detector:    { p: 6000, m: '', s: 'e' },
+  passScan:    { p: 80000, m: 'Regula 7027 (строки и чип): 80–105 тыс. ₽; без чипа — Plustek X50, около 40 тыс. ₽.', s: 'w' },
+  docScan:     { p: 36450, m: 'Например, Canon DR-C230.', s: 'w' },
+  glass:       { p: 650, m: '', s: 'w' },
+  spen:        { p: 6000, m: '', s: 'e' },
+  strapCase:   { p: 3500, m: '', s: 'e' },
+  standSimple: { p: 250, m: '', s: 'w' },
+  standLock:   { p: 11500, m: 'Металлический, антивандальный.', s: 'w' },
+  chargeCab:   { p: 60000, m: 'Шкаф с ячейками и замком под планшеты.', s: 'e' },
+  chargeHub:   { p: 8200, m: 'Например, UGREEN 200 Вт.', s: 'w' },
+  pbank:       { p: 3000, m: '20 000 мА·ч, быстрая зарядка.', s: 'w' },
+  e200:        { p: 12570, m: 'Mertech MPRINT E200, Bluetooth.', s: 'w' },
+  e200case:    { p: 1000, m: '', s: 'e' },
+  privFilm:    { p: 1500, m: '', s: 'e' },
+  tvSet65:     { p: 81000, m: 'Телевизор 65″ — 50 тыс., мини-компьютер — 26 тыс., кронштейн — 5 тыс. ₽.', s: 'w' },
+  tvSet55:     { p: 63000, m: 'Телевизор 55″ — 32 тыс., мини-компьютер — 26 тыс., кронштейн — 5 тыс. ₽.', s: 'w' },
+  router:      { p: 27200, m: 'Например, MikroTik RB5009.', s: 'w' },
+  sw48:        { p: 78000, m: 'Например, TP-Link TL-SG3452P.', s: 'w' },
+  sw24:        { p: 38000, m: 'Например, TP-Link TL-SG3428MP.', s: 'w' },
+  ap:          { p: 12000, m: 'Например, TP-Link EAP650.', s: 'w' },
+  rack:        { p: 19690, m: 'Настенный, 12U.', s: 'w' },
+  patch:       { p: 2100, m: '', s: 'w' },
+  pdu:         { p: 3040, m: '', s: 'w' },
+  cord:        { p: 200, m: '', s: 'w' },
+  ups:         { p: 16700, m: '1500 ВА, напольный.', s: 'w' },
+  lte:         { p: 7000, m: 'Например, Keenetic Runner 4G.', s: 'w' },
+  routerBag:   { p: 8900, m: 'Две SIM-карты: при сбое оператора переключается на второго.', s: 'w' },
+  scsPort:     { p: 6500, m: 'Материалы и монтаж; у подрядчиков 2,5–10 тыс. ₽ за порт.', s: 'e' },
+  cam:         { p: 6600, m: 'Например, HiWatch DS-I453M.', s: 'w' },
+  nvr:         { p: 32000, m: 'Регистратор на 8 камер и диск 4 ТБ.', s: 'w' },
+  camInstall:  { p: 3500, m: '', s: 'e' },
+  shredder:    { p: 16200, m: '', s: 'w' },
+  safe:        { p: 59260, m: 'Взломостойкий, например VALBERG Карат-67T.', s: 'w' },
+  safeBox:     { p: 13500, m: 'Например, ПРАКТИК SL-125T.', s: 'w' },
+  archive:     { p: 17000, m: 'Например, ПРАКТИК AM 1891.', s: 'w' },
+  shelving:    { p: 5230, m: '', s: 'w' },
+  cooler:      { p: 15000, m: '', s: 'w' },
+  firstAid:    { p: 740, m: '', s: 'w' },
+  evacPlan:    { p: 3400, m: '', s: 'w' },
+  fireKit:     { p: 9800, m: 'Четыре порошковых и один углекислотный огнетушитель, подставки, знаки.', s: 'w' },
+  desk80:      { p: 9700, m: 'Металлический каркас, без передней панели, 780–800 × 600 мм.', s: 'w' },
+  chair:       { p: 8200, m: 'Например, Бюрократ CH-695N, нагрузка до 150 кг.', s: 'w' },
+  vchair:      { p: 2730, m: 'Типа «ИЗО», кожзаменитель.', s: 'w' },
+  drawer:      { p: 3200, m: 'Ширина 34 см, крепится под столешницу.', s: 'w' },
+  divider:     { p: 5200, m: '', s: 'w' },
+  bench5:      { p: 23000, m: 'Металлическая перфорированная.', s: 'e' },
+  sign:        { p: 2200, m: '', s: 'e' },
+  bin:         { p: 220, m: '', s: 'w' },
+  bin50:       { p: 1100, m: '', s: 'w' },
+  phoneCharge: { p: 12900, m: 'Настенная, 8 кабелей.', s: 'w' },
+  mat:         { p: 2240, m: '', s: 'w' },
+  locker:      { p: 12000, m: 'ШРМ-24: 2 яруса, 4 ячейки, ширина 60 см.', s: 'w' },
+  rail:        { p: 8300, m: '', s: 'w' },
+  hangers:     { p: 2900, m: '', s: 'w' },
+  cabin:       { p: 6550, m: '', s: 'w' },
+  lbench:      { p: 6900, m: '', s: 'w' },
+  mirror:      { p: 5950, m: '', s: 'w' },
+  kitchen:     { p: 20100, m: '', s: 'w' },
+  partition:   { p: 5500, m: 'Негорючий гипсокартон на каркасе, шумоизоляция, окраска.', s: 'e' },
+  door:        { p: 26000, m: 'Противопожарная, с установкой.', s: 'w' },
+  downlight:   { p: 600, m: '', s: 'w' },
+  linear:      { p: 1400, m: 'Панель 60 × 60 см, 36 Вт, с подвесом.', s: 'e' },
+  emerg:       { p: 600, m: '', s: 'w' },
+  lightInstall:{ p: 600, m: '', s: 'e' },
+  pole:        { p: 54400, m: 'Алюминиевая колонна питания: 39–74 тыс. ₽ у разных продавцов.', s: 'w' },
+  trunk:       { p: 1200, m: '', s: 'e' },
+  deskPower:   { p: 3000, m: '', s: 'e' },
+  socketPoint: { p: 4000, m: 'Кабель от щита, розетка, монтаж.', s: 'e' },
+  panel:       { p: 35000, m: '', s: 'e' },
+  fireAlarm:   { p: 90000, m: '', s: 'e' },
+  project:     { p: 150000, m: '', s: 'e' },
+  lightbox:    { p: 16000, m: 'Световой короб 7,4–17,6 тыс. ₽ за м² и монтаж.', s: 'e' },
+  printPanel:  { p: 8000, m: '', s: 'e' },
+  film:        { p: 2500, m: '', s: 'e' },
+  floorGfx:    { p: 3500, m: 'Нескользящее покрытие.', s: 'e' },
+  counterBrand:{ p: 12000, m: '', s: 'e' },
+  plate:       { p: 1400, m: '', s: 'w' },
+  removeLetters:{ p: 10000, m: '', s: 'e' },
+  barStool:    { p: 5980, m: 'Кресло кассира на высокой базе с опорой для ног.', s: 'w' },
+  antiMat:     { p: 9000, m: '', s: 'w' },
+  drawerBox:   { p: 7300, m: '', s: 'w' },
+  powerStrip:  { p: 1000, m: '', s: 'w' },
+  leafletHolder:{ p: 880, m: '', s: 'w' },
+  qrStand:     { p: 600, m: '', s: 'w' },
+  stanchion:   { p: 3900, m: '', s: 'w' },
+  a4frame:     { p: 2200, m: '', s: 'e' },
+  promoCounter:{ p: 14800, m: '', s: 'w' },
+  paddle:      { p: 1500, m: '', s: 'e' },
+  bagCase:     { p: 8000, m: '', s: 'e' },
+  luggageRack: { p: 21250, m: '2 × 1,5 × 0,6 м, три яруса.', s: 'w' },
+  tags:        { p: 5900, m: '', s: 'e' },
+  counter3d:   { p: 370000, m: 'Две точки счёта посетителей с монтажом, по смете пилота от 12.10.2026.', s: 'e' },
+  vest:        { p: 1500, m: '', s: 'e' },
+  polo:        { p: 1500, m: '', s: 'w' },
+  badge:       { p: 110, m: '', s: 'w' },
+  roll:        { p: 35, m: 'Лента 57 мм, 19 м.', s: 'e' },
+  paperBox:    { p: 1900, m: '', s: 'w' },
+  toner:       { p: 12000, m: 'На 15 000 страниц.', s: 'w', y: 15000 },
+  folderPack:  { p: 725, m: '', s: 'w' },
+  leaflets:    { p: 15000, m: '', s: 'e' },
+  smalls:      { p: 9500, m: '', s: 'w' },
+  mdm:         { p: 3000, m: '', s: 'e' },
+  simRouter:   { p: 900, m: '', s: 'w' },
+  ofd:         { p: 3300, m: '', s: 'w' },
+  antivirus:   { p: 1207, m: '', s: 'w' },
+  cloudProd:   { p: 23700, m: '', s: 'e' },
+  cloudStand:  { p: 3400, m: '', s: 'e' },
+  crypto:      { p: 150000, m: 'По финмодели от 12.11.2026.', s: 'e' }
+};
+
+/* ---------- Параметры ---------- */
+const KEY = 'd1-fitout2-v1';
+const K2 = [
+  { k: 'own', n: 'Окна «Документы 1»', c: 'own', lim: [1, 14] },
+  { k: 'bank', n: 'Столы банка', c: 'bank', lim: [0, 12] },
+  { k: 'notary', n: 'Нотариус', c: 'notary', lim: [0, 2] },
+  { k: 'senior', n: 'Старший смены', c: 'senior', lim: [0, 1] }
+];
+const K1 = [
+  { k: 'belt', n: 'Агенты у ленты', lim: [0, 10] },
+  { k: 'arr', n: 'Стойка прилёта', lim: [1, 2] },
+  { k: 'stairs', n: 'Пост у лестницы', lim: [1, 2] },
+  { k: 'dep', n: 'Точка вылета', lim: [1, 2] }
+];
+const SEATS_MAX = 20, LIMIT = 50, BENCH = 10;
+const SC = {
+  open: { n: 'Открытие', perDay: 275, c: { own: 3, bank: 2, notary: 0, senior: 1, belt: 2, arr: 1, stairs: 1, dep: 1 } },
+  peak: { n: 'Пик', perDay: 1000, c: { own: 6, bank: 4, notary: 1, senior: 1, belt: 3, arr: 2, stairs: 1, dep: 1 } },
+  full: { n: 'Весь зал', perDay: 1000, c: { own: 10, bank: 8, notary: 1, senior: 1, belt: 6, arr: 2, stairs: 1, dep: 2 } }
+};
+const RDEF = { rPoint: 200000, rHall: 450000 }, POINTS = 3;
+const ODEF = { win: 'tab', len: 'g' };
+const S = { sc: 'full', cfg: {}, O: Object.assign({}, ODEF), R: Object.assign({}, RDEF), X: {}, tab: 'capex', q: {}, open: {} };
+function defCfg() { const o = {}; for (const k in SC) o[k] = Object.assign({}, SC[k].c); return o; }
+S.cfg = defCfg();
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (s) {
+    if (SC[s.sc]) S.sc = s.sc;
+    if (s.cfg) for (const k in SC) if (s.cfg[k]) for (const f in SC[k].c) if (typeof s.cfg[k][f] === 'number') S.cfg[k][f] = s.cfg[k][f];
+    if (s.O) for (const f in ODEF) if (typeof s.O[f] === 'string') S.O[f] = s.O[f];
+    if (s.R) for (const f in RDEF) if (typeof s.R[f] === 'number') S.R[f] = s.R[f];
+    if (s.X && typeof s.X === 'object') S.X = s.X;
+    if (s.q && typeof s.q === 'object') S.q = s.q;
+    if (typeof s.tab === 'string') S.tab = s.tab;
+  }
+} catch (e) { /* хранилище недоступно — работаем без него */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ sc: S.sc, cfg: S.cfg, O: S.O, R: S.R, X: S.X, q: S.q, tab: S.tab })); } catch (e) { /* без сохранения */ } }
+const cur = () => S.cfg[S.sc];
+const rentM = () => POINTS * S.R.rPoint + S.R.rHall;
+
+function derive(c, perDay) {
+  const D = {};
+  D.seats = c.own + c.bank + c.notary + c.senior;
+  D.clientDesks = c.own + c.bank + c.notary;
+  D.agents = c.belt + c.arr + c.stairs + c.dep;
+  D.statAg = c.arr + c.stairs + c.dep;
+  D.a5Spare = c.belt ? Math.max(2, Math.ceil(c.belt * 0.12)) : 1;
+  D.a5 = c.belt + D.a5Spare;
+  D.lenWin = c.own + Math.max(1, Math.ceil(c.own * 0.1));
+  D.lenAg = D.statAg + Math.max(1, Math.ceil(D.statAg * 0.1));
+  D.tabDesk = c.bank + c.notary ? c.bank + c.notary + 1 : 0;
+  D.tabsAll = D.a5 + D.lenWin + D.lenAg + D.tabDesk;
+  D.printers = Math.ceil(c.own / 2);
+  D.pcWin = S.O.win === 'tab' ? 0 : c.own + (S.O.win === 'aio' ? 2 : 1);
+  D.comp = D.pcWin + c.senior;
+  D.sims = POINTS + (c.belt ? 2 : 0) + 1;
+  D.lockers = Math.min(7, Math.ceil((D.seats + D.agents) / 4));
+  D.dividers = Math.round(13 * Math.min(D.seats, 20) / 20);
+  D.agentStaff = Math.ceil(D.agents * 4 * 1.1);
+  D.officeStaff = Math.ceil((c.own + c.senior) * 4 * 1.1);
+  D.perDay = perDay;
+  D.sheets = perDay * 6 * 30;
+  D.rolls = Math.ceil(perDay * 30 * 0.27 / 19);
+  D.waitFree = Math.max(0, Math.min(BENCH, LIMIT - D.seats - D.clientDesks));
+  D.people = D.seats + D.clientDesks + BENCH;
+  return D;
+}
+
+/* ---------- Блоки, разделы, позиции ---------- */
+const BLOCKS = [
+  { id: 'f2', t: '2-й этаж: офис' },
+  { id: 'f1', t: '1-й этаж: посты и агенты' },
+  { id: 'wk', t: 'Инженерные системы и работы' },
+  { id: 'rs', t: 'Пусковой резерв' }
+];
+const SECS = [
+  { id: 'hall', b: 'f2', t: 'Мебель зала' },
+  { id: 'win', b: 'f2', t: 'Окна «Документы 1»' },
+  { id: 'desks', b: 'f2', t: 'Столы банка и нотариуса' },
+  { id: 'office', b: 'f2', t: 'Общее оборудование офиса' },
+  { id: 'staffz', b: 'f2', t: 'Техзона: хранение и раздевалка' },
+  { id: 'wear2', b: 'f2', t: 'Форма операторов и бейджи' },
+  { id: 'mob', b: 'f1', t: 'Мобильные агенты у ленты' },
+  { id: 'belt', b: 'f1', t: 'Пост у ленты выдачи багажа' },
+  { id: 'arr', b: 'f1', t: 'Стойка в зале прилёта' },
+  { id: 'stairs', b: 'f1', t: 'Пост у лестницы и хранение багажа' },
+  { id: 'dep', b: 'f1', t: 'Точка в зоне вылета' },
+  { id: 'wear1', b: 'f1', t: 'Форма агентов' },
+  { id: 'light', b: 'wk', t: 'Свет и электрика' },
+  { id: 'net', b: 'wk', t: 'Сеть, СКС и видеонаблюдение' },
+  { id: 'zone', b: 'wk', t: 'Техзона, пожарная безопасность, проект' },
+  { id: 'sign', b: 'wk', t: 'Вывески и навигация' },
+  { id: 'stock', b: 'rs', t: 'Стартовый запас расходников на месяц' }
+];
+const ITEMS = [];
+function I(s, id, n, d, q, pk, o) { ITEMS.push(Object.assign({ s: s, id: id, n: n, d: d, q: q, pk: pk, u: 'шт.' }, o || {})); }
+const W = v => (D, c) => S.O.win === v;
+const LEN = () => S.O.len === 'cn' ? 'tabLenCn' : 'tabLenG';
+const FURN = { desk80: 1, chair: 1, vchair: 1, drawer: 1, divider: 1, bench5: 1, locker: 1, locker2: 1, rail: 1, cabin: 1, lbench: 1, mirror: 1, safe: 1, safeBox: 1, archive: 1, shelving: 1, chargeCab: 1, luggageRack: 1, barStoolA: 1, barStoolD: 1, drawerBoxA: 1, drawerBoxD: 1, promoS: 1, promoB: 1 };
+
+/* 2-й этаж */
+I('hall', 'desk80', 'Стол 800 × 600 мм', '', D => D.seats, 'desk80', { how: 'по числу мест' });
+I('hall', 'chair', 'Кресло сотрудника', 'Сетка и подлокотники, смена 12 часов.', D => D.seats, 'chair');
+I('hall', 'vchair', 'Стул посетителя', '', D => D.seats, 'vchair');
+I('hall', 'drawer', 'Подвесной ящик с замком', 'Вместо тумбы: под столом 80 см тумба сужает место для ног.', D => D.seats, 'drawer');
+I('hall', 'divider', 'Экран между соседними столами', 'Сосед не видит чужой паспорт и экран.', D => D.dividers, 'divider', { how: 'на стыках столов' });
+I('hall', 'bench5', 'Скамья ожидания на 5 мест', '', 2, 'bench5', { how: '10 мест ожидания' });
+I('hall', 'sign', 'Номер окна над столом', '', D => D.seats, 'sign');
+I('hall', 'phoneCharge', 'Зарядка телефонов для клиентов', '', 2, 'phoneCharge');
+I('hall', 'coolerV', 'Кулер для посетителей', '', 1, 'cooler');
+I('hall', 'bin', 'Корзина для бумаг', '', D => D.seats, 'bin');
+I('hall', 'bin50', 'Урна 50 л с крышкой', '', 3, 'bin50');
+I('hall', 'mat', 'Коврик у входа с лестницы', '', 1, 'mat', { opt: 1 });
+
+I('win', 'lenW', 'Планшет Lenovo 12,7″', 'Формы партнёров, съёмка бумаг камерой, подпись клиента стилусом.', D => D.lenWin, LEN, { how: (D, c) => c.own + ' окон + запас' });
+I('win', 'caseW', 'Чехол-подставка и защитное стекло', '', D => D.lenWin, 'caseLenovo');
+I('win', 'penW', 'Запасной стилус', '', 2, 'penLenovo');
+I('win', 'kbW', 'Клавиатура и мышь к планшету', '', (D, c) => W('tab')() ? c.own : 0, 'kbBt');
+I('win', 'hubW', 'Переходник USB-C с зарядкой', '', (D, c) => W('tab')() ? c.own : 0, 'hubC');
+I('win', 'nbW', 'Ноутбук 15,6″', 'Экран высотой около 24 см не перекрывает клиента.', (D, c) => W('nb')() ? c.own + 1 : 0, 'laptop', { how: 'по окну + 1 запасной' });
+I('win', 'nbLockW', 'Тросик с замком', '', (D, c) => W('nb')() ? c.own : 0, 'nbLock');
+I('win', 'pcW', 'Мини-компьютер', '', (D, c) => W('pc')() ? c.own + 1 : 0, 'minipc', { how: 'по окну + 1 запасной' });
+I('win', 'monW', 'Монитор 24″', 'Ширина 54 см: на столе 80 см просвет между оператором и клиентом — 26 см.', (D, c) => W('pc')() ? c.own : 0, 'monitor');
+I('win', 'armW', 'Кронштейн монитора', '', (D, c) => W('pc')() ? c.own : 0, 'arm');
+I('win', 'aioW', 'Моноблок Lecoo 27″', 'Гарантия действует в Китае — два запасных.', (D, c) => W('aio')() ? c.own + 2 : 0, 'aioCn', { how: 'по окну + 2 запасных' });
+I('win', 'winW', 'Windows 11 с русским языком', 'Система «для Китая» не переключается на русский.', (D, c) => W('aio')() ? c.own + 2 : 0, 'winRu');
+I('win', 'kbmW', 'Клавиатура и мышь', '', (D, c) => W('pc')() || W('aio')() ? c.own + 1 : 0, 'kbm');
+I('win', 'upsW', 'Бесперебойник на окно', '', (D, c) => W('pc')() || W('aio')() ? c.own : 0, 'upsSmall');
+I('win', 'qrW', 'Сканер QR-кодов', 'Талон, QR с телефона, штрихкод IMEI.', (D, c) => c.own, 'scan2d');
+I('win', 'prnW', 'Принтер A4', 'Один на два окна: памятка и пакет документов.', D => D.printers, 'printerA4', { how: 'один на два окна' });
+I('win', 'kktW', 'Касса с приёмом карт', 'Единая оплата у окна.', (D, c) => c.own, 'kkt');
+I('win', 'fnW', 'Фискальный накопитель', '', (D, c) => c.own, 'fn');
+I('win', 'nfcW', 'Считыватель чипа паспорта на окно', '', (D, c) => c.own, 'nfcReader', { opt: 1 });
+I('win', 'spkW', 'Настольный микрофон с динамиком', '', (D, c) => c.own, 'speaker', { opt: 1 });
+I('win', 'detW', 'Детектор банкнот', 'При приёме наличных.', 2, 'detector', { opt: 1 });
+I('win', 'psW', 'Настольный сканер паспортов', 'Паспорт снимают агенты внизу; на окне — по необходимости.', (D, c) => c.own, 'passScan', { opt: 1 });
+I('win', 'dsW', 'Протяжной сканер документов', '', D => D.printers, 'docScan', { opt: 1, how: 'один на два окна' });
+
+I('desks', 'tabD', 'Планшет 10–11″ для отметок в программе', 'Сотрудник стола отмечает результат обслуживания.', D => D.tabDesk, 'tabBudget', { how: (D, c) => (c.bank + c.notary) + ' столов + 1 запасной' });
+I('desks', 'standD', 'Подставка под планшет', '', (D, c) => c.bank + c.notary, 'standSimple');
+
+I('office', 'nbS', 'Ноутбук старшего смены', '', (D, c) => c.senior, 'laptop');
+I('office', 'nbLockS', 'Тросик с замком', '', (D, c) => c.senior, 'nbLock');
+I('office', 'tvO', 'Табло очереди 65″ с мини-компьютером', 'На перегородке техзоны; показывает номер талона и окно.', 1, 'tvSet65');
+I('office', 'tvO2', 'Второй экран табло у скамей, 55″', '', 1, 'tvSet55', { opt: 1 });
+I('office', 'mfp', 'МФУ A4', 'У старшего смены: копии и скан подписанных бумаг.', 1, 'mfp');
+I('office', 'shredder', 'Уничтожитель бумаг', '', 1, 'shredder');
+I('office', 'safe', 'Сейф для выручки', '', 1, 'safe');
+I('office', 'safeBox', 'Шкаф с замком: SIM-карты и карты к выдаче', '', 1, 'safeBox');
+I('office', 'archive', 'Шкаф с замком для бумажных оригиналов', '', 2, 'archive');
+I('office', 'chargeCab', 'Шкаф для зарядки планшетов с замком', '', 1, 'chargeCab');
+I('office', 'shelving', 'Стеллаж для расходников', '', 2, 'shelving');
+I('office', 'firstAid', 'Аптечка', '', 1, 'firstAid');
+I('office', 'smalls', 'Ручки, антисептик, салфетки для экранов', '', 1, 'smalls', { u: 'компл.' });
+
+I('staffz', 'locker', 'Шкаф для одежды, 4 ячейки', 'Базовый модуль: 7 шкафов, 28 ячеек — одна смена в пик.', D => D.lockers, 'locker');
+I('staffz', 'locker2', 'Вторая секция шкафов, 28 ячеек', 'Пересменка без очереди к шкафам.', 7, 'locker', { opt: 1 });
+I('staffz', 'rail', 'Вешало напольное 2 м', '', 2, 'rail');
+I('staffz', 'hangers', 'Плечики, 50 шт.', '', 1, 'hangers', { u: 'уп.' });
+I('staffz', 'cabin', 'Кабина для переодевания', '', 1, 'cabin');
+I('staffz', 'lbench', 'Скамья в раздевалку', '', 2, 'lbench');
+I('staffz', 'mirror', 'Зеркало', '', 1, 'mirror');
+I('staffz', 'coolerS', 'Кулер для персонала', '', 1, 'cooler');
+I('staffz', 'kitchen', 'Чайник, микроволновка, холодильник', '', 1, 'kitchen', { u: 'компл.', opt: 1 });
+
+I('wear2', 'polo', 'Поло оператора с логотипом', '', D => D.officeStaff * 2, 'polo', { how: 'по две на человека' });
+I('wear2', 'badge', 'Бейдж с лентой', '', D => D.agentStaff + D.officeStaff, 'badge', { how: 'весь персонал' });
+
+/* 1-й этаж */
+I('mob', 'a5', 'Планшет Samsung Galaxy Tab Active5 со стилусом', 'Защищённый, 8″, 5G, читает чип паспорта; работа стоя, одной рукой.', (D, c) => c.belt, 'tab5');
+I('mob', 'a5s', 'Запасные Tab Active5', 'Замена на время зарядки; обслуживание маломобильных клиентов внизу.', D => D.a5Spare, 'tab5');
+I('mob', 'glass', 'Защитное стекло', '', D => D.a5, 'glass');
+I('mob', 'spen', 'Запасной стилус', '', 3, 'spen');
+I('mob', 'strap', 'Ремень на руку и через плечо', '', (D, c) => c.belt ? c.belt + 2 : 0, 'strapCase');
+I('mob', 'priv', 'Плёнка на экран от подглядывания', '', D => D.a5, 'privFilm');
+I('mob', 'e200m', 'Мобильный принтер талонов', 'QR-талон в электронную очередь.', (D, c) => c.belt ? c.belt + 1 : 0, 'e200', { how: 'по агенту + 1 запасной' });
+I('mob', 'e200c', 'Чехол на пояс для принтера', '', (D, c) => c.belt, 'e200case');
+I('mob', 'pbank', 'Внешний аккумулятор', 'У ленты розеток нет.', (D, c) => c.belt ? c.belt + 2 : 0, 'pbank');
+
+I('belt', 'routerB', '4G-роутер с Wi‑Fi', 'Основной и запасной на SIM-картах разных операторов.', (D, c) => c.belt ? 2 : 0, 'routerBag');
+I('belt', 'hubB', 'Зарядная станция на 6–10 устройств', '', (D, c) => c.belt ? 1 : 0, 'chargeHub');
+I('belt', 'paddle', 'Табличка на ручке', 'Сбор группы и проводка к лестнице.', (D, c) => c.belt ? 3 : 0, 'paddle');
+I('belt', 'promoB', 'Складная стойка с печатью', 'Если аэропорт не предоставляет стойку в зоне выдачи багажа.', (D, c) => c.belt ? 1 : 0, 'promoCounter');
+I('belt', 'bagCase', 'Кейс для переноски техники', '', 1, 'bagCase', { opt: 1 });
+
+function pointKit(s, k, label, opts) {
+  I(s, 'len' + k, 'Планшет Lenovo 12,7″', 'Стационарный комплект: планшет, роутер' + (opts.nfc ? ' и считыватель чипа' : '') + '.', (D, c) => c[label], LEN);
+  I(s, 'case' + k, 'Чехол-подставка и защитное стекло', '', (D, c) => c[label], 'caseLenovo');
+  I(s, 'hold' + k, 'Держатель планшета с замком', '', (D, c) => c[label], 'standLock');
+  if (opts.nfc) I(s, 'nfc' + k, 'Внешний NFC-считыватель чипа паспорта', '', (D, c) => c[label], 'nfcReader');
+  I(s, 'lte' + k, 'Стационарный 4G-роутер с Wi‑Fi', '', 1, 'lte');
+  I(s, 'hub' + k, 'Зарядная станция', '', 1, 'chargeHub');
+  I(s, 'ps' + k, 'Сетевой фильтр', '', 1, 'powerStrip');
+}
+pointKit('arr', 'A', 'arr', { nfc: 1 });
+I('arr', 'e200A', 'Принтер талонов', 'QR-талон в электронную очередь.', (D, c) => c.arr + 1, 'e200', { how: 'по агенту + 1 запасной' });
+I('arr', 'barStoolA', 'Высокий стул со спинкой', 'Стойка высотой около 1,1 м.', (D, c) => c.arr, 'barStool');
+I('arr', 'matA', 'Коврик от усталости ног', '', (D, c) => c.arr, 'antiMat');
+I('arr', 'drawerBoxA', 'Тумба с замком под стойку', '', 1, 'drawerBox');
+I('arr', 'brandA', 'Оформление стойки: плёнка на фасад и шапка', '', 1, 'counterBrand', { u: 'компл.' });
+I('arr', 'leafA', 'Буклетница и подставка с QR-кодом приложения', '', 2, 'leafletHolder');
+I('arr', 'stanA', 'Стойка ограждения с лентой', '', 4, 'stanchion');
+I('arr', 'leaflets', 'Листовки на четырёх языках, 5 000 шт.', '', 1, 'leaflets', { u: 'тираж' });
+I('arr', 'tvA', 'Табло у стойки прилёта 55″', '', 1, 'tvSet55', { opt: 1 });
+
+pointKit('stairs', 'S', 'stairs', { nfc: 0 });
+I('stairs', 'promoS', 'Стойка-пюпитр поста', '', 1, 'promoCounter');
+I('stairs', 'tvS', 'ТВ-табло вызова 55″ с мини-компьютером', 'Пропуск наверх только по вызову номера.', 1, 'tvSet55');
+I('stairs', 'stanS', 'Ограждение входа и зоны багажа', 'Стойки с лентой.', 8, 'stanchion');
+I('stairs', 'a4S', 'Рамка А4 «Вход по вызову номера», 4 языка', '', 2, 'a4frame');
+I('stairs', 'luggageRack', 'Стеллаж для багажа клиентов', 'Три яруса; наверх багаж не поднимается.', 4, 'luggageRack');
+I('stairs', 'tags', 'Номерные жетоны на багаж, 100 пар', '', 2, 'tags', { u: 'уп.' });
+I('stairs', 'cnt3d', 'Счётчики посетителей, две точки', 'Автоматический контроль предела 50 человек.', 1, 'counter3d', { opt: 1, u: 'компл.' });
+
+pointKit('dep', 'D', 'dep', { nfc: 1 });
+I('dep', 'barStoolD', 'Высокий стул со спинкой', '', (D, c) => c.dep, 'barStool');
+I('dep', 'matD', 'Коврик от усталости ног', '', (D, c) => c.dep, 'antiMat');
+I('dep', 'drawerBoxD', 'Тумба с замком под стойку', '', 1, 'drawerBox');
+I('dep', 'brandD', 'Оформление стойки: плёнка на фасад и шапка', '', 1, 'counterBrand', { u: 'компл.' });
+I('dep', 'leafD', 'Буклетница и подставка с QR-кодом приложения', '', 2, 'leafletHolder');
+
+I('wear1', 'vest', 'Жилет агента с логотипом', '', D => D.agentStaff, 'vest', { how: (D) => 'агентов ' + D.agents + ' × 4 + 10 %' });
+
+/* Инженерные системы и работы */
+I('light', 'downlight', 'Потолочный светильник', '', 30, 'downlight');
+I('light', 'linear', 'Подвесной светильник над рядом столов', '', 18, 'linear', { how: '5 + 8 + 5 по трём рядам' });
+I('light', 'emerg', 'Аварийный светильник с указателем выхода', '', 4, 'emerg');
+I('light', 'lightInstall', 'Монтаж светильника', '', 52, 'lightInstall');
+I('light', 'pole', 'Колонна питания от потолка к центральному ряду', 'Розетки и сеть без кабеля через проходы.', 2, 'pole');
+I('light', 'trunk', 'Короб вдоль стен и лоток под столами', '', 32, 'trunk', { u: 'м' });
+I('light', 'deskPower', 'Блок розеток на стол с USB', '', D => D.seats, 'deskPower');
+I('light', 'socketPoint', 'Розеточная точка от щита', 'Сразу на 20 столов и оборудование.', 32, 'socketPoint');
+I('light', 'panel', 'Электрощит в сборе', '', 1, 'panel');
+
+I('net', 'router', 'Маршрутизатор на два канала интернета', '', 1, 'router');
+I('net', 'sw48', 'Коммутатор на 48 портов', '', 1, 'sw48');
+I('net', 'sw24', 'Коммутатор на 24 порта с PoE', 'Питание точек Wi‑Fi и камер.', 1, 'sw24');
+I('net', 'ap', 'Точка доступа Wi‑Fi', 'Рабочая и гостевая сети раздельно.', 3, 'ap');
+I('net', 'rack', 'Сетевой шкаф', '', 1, 'rack');
+I('net', 'patch', 'Патч-панель на 24 порта', '', 3, 'patch');
+I('net', 'pdu', 'Блок розеток в шкаф', '', 1, 'pdu');
+I('net', 'cord', 'Патч-корд', '', 66, 'cord');
+I('net', 'ups', 'Бесперебойник сетевого шкафа', '', 1, 'ups');
+I('net', 'lteN', 'Резервный 4G-канал', '', 1, 'lte');
+I('net', 'scsPort', 'Порт СКС с прокладкой кабеля', 'Негорючий кабель, подрядчик с допуском аэропорта.', 56, 'scsPort', { how: '20 × 2 + 16' });
+I('net', 'cam', 'Камера видеонаблюдения', '', 6, 'cam');
+I('net', 'nvr', 'Видеорегистратор с диском', '', 1, 'nvr');
+I('net', 'camInstall', 'Монтаж и настройка камеры', '', 6, 'camInstall');
+
+I('zone', 'partition', 'Перегородка техзоны, негорючая', '8,45 м при высоте 3 м.', 25, 'partition', { u: 'м²' });
+I('zone', 'door', 'Дверь 0,9 м с замком', '', 1, 'door');
+I('zone', 'fireAlarm', 'Датчики и оповещение в техзоне', '', 1, 'fireAlarm', { u: 'работа' });
+I('zone', 'evacPlan', 'План эвакуации под новую расстановку', '', 1, 'evacPlan');
+I('zone', 'fireKit', 'Огнетушители, подставки и знаки', '', 1, 'fireKit', { u: 'компл.' });
+I('zone', 'project', 'Проект: электрика, СКС, пожарная безопасность', '', 1, 'project', { u: 'работа' });
+
+I('sign', 'lbHdr', 'Световая вывеска над остеклением антресоли', 'Около 7 × 0,9 м.', 6.3, 'lightbox', { u: 'м²' });
+I('sign', 'pnlS', 'Панно над входом на лестницу', 'Около 3,5 × 2,5 м, четыре языка.', 8.8, 'printPanel', { u: 'м²' });
+I('sign', 'lb2', 'Световой указатель «2 этаж»', '', 1.2, 'lightbox', { u: 'м²' });
+I('sign', 'film', 'Плёнка на стёкла антресоли', '', 12.8, 'film', { u: 'м²' });
+I('sign', 'floorGfx', 'Линия на полу от выхода до лестницы', 'Около 30 м × 0,3 м.', 9, 'floorGfx', { u: 'м²' });
+I('sign', 'plate', 'Таблички в офисе', '', 10, 'plate');
+I('sign', 'removeL', 'Демонтаж букв прежнего арендатора', '', 1, 'removeLetters', { u: 'работа' });
+
+/* Пусковой резерв: расходники на первый месяц работы */
+I('stock', 'rolls', 'Лента 57 мм для талонов и чеков', '', D => D.rolls, 'roll', { u: 'рул.' });
+I('stock', 'paper', 'Бумага А4, коробка 5 пачек', '', D => Math.ceil(D.sheets / 2500), 'paperBox', { u: 'кор.' });
+I('stock', 'toner', 'Картридж для принтера', '', D => Math.ceil(D.sheets / PR.toner.y), 'toner');
+I('stock', 'folders', 'Папка для документов клиента, 100 шт.', '', D => Math.ceil(D.perDay * 30 / 100), 'folderPack', { u: 'уп.' });
+
+/* ---------- Расчёт ---------- */
+const val = (v, D, c) => typeof v === 'function' ? v(D, c) : v;
+function calc(scKey) {
+  const c = S.cfg[scKey], D = derive(c, SC[scKey].perDay);
+  const rows = ITEMS.map(function (it) {
+    const q = val(it.q, D, c), pk = typeof it.pk === 'function' ? it.pk() : it.pk, pr = PR[pk];
+    const on = (it.id in S.X) ? !!S.X[it.id] : !it.opt;
+    return { it: it, q: q, price: pr.p, sum: q * pr.p, on: on, est: pr.s === 'e', m: pr.m, how: it.how ? val(it.how, D, c) : '' };
+  });
+  const bySec = {}, byBlk = { f2: 0, f1: 0, wk: 0, rs: 0 };
+  let items = 0, furn = 0, stock = 0;
+  rows.forEach(function (r) {
+    if (!r.on || !r.q) return;
+    items += r.sum;
+    bySec[r.it.s] = (bySec[r.it.s] || 0) + r.sum;
+    if (FURN[r.it.id]) furn += r.sum;
+    if (r.it.s === 'stock') stock += r.sum;
+  });
+  SECS.forEach(function (s) { byBlk[s.b] += bySec[s.id] || 0; });
+  const deliv = Math.round(furn * 0.07);
+  const crypto = S.X.crypto === false ? 0 : PR.crypto.p;
+  const cont = Math.round((items - stock + deliv + crypto) * 0.10);
+  byBlk.rs += deliv + crypto + cont;
+  const total = items + deliv + crypto + cont;
+  return { c: c, D: D, rows: rows, bySec: bySec, byBlk: byBlk, items: items, furn: furn, stock: stock, deliv: deliv, crypto: crypto, cont: cont, total: total };
+}
+
+/* Персонал: ставки и число ставок — штатная модель от 20.11.2026 (декабрь, январь, февраль) */
+const STAFF = [
+  { n: 'Старшие смены', f: 'Смена, очередь, спорные случаи.', fte: [2.2, 4.4, 3.9], rate: 202000 },
+  { n: 'Операторы окон', f: 'Оклад 60 тыс. ₽ и 80 ₽ за клиента.', fte: [2.2, 4.3, 15.4], rate: 60000, piece: [341240, 682480, 2238240] },
+  { n: 'Сотрудники столов банка', f: 'Работают на оборудовании и в системе банка.', fte: [2.2, 4.4, 13.1], rate: 202000 },
+  { n: 'Агенты у ленты (подрядчик)', f: 'Встреча рейса, QR-талон.', fte: [2.2, 4.4, 8.9], rate: 202000 },
+  { n: 'Сотрудники стоек и поста', f: 'Стойки прилёта и вылета, пост у лестницы.', fte: [4.4, 8.7, 7.9], rate: 202000 }
+];
+const SUPPORT = [
+  { n: 'Техник', f: 'Планшеты, принтеры, кассы, сеть.', fte: [0.5, 0.5, 1], rate: 150000 },
+  { n: 'Линия поддержки клиентов', f: 'Удалённо; четыре языка.', fte: [0, 1, 2], rate: 100000 },
+  { n: 'Проверка документов, вторая линия', f: 'Удалённо.', fte: [0, 0, 1], rate: 120000 },
+  { n: 'Разработчик на сопровождении', f: 'Подрядчик.', fte: [1, 1, 1], rate: 300000 },
+  { n: 'Тестировщик', f: 'Подрядчик.', fte: [0.5, 0.5, 0.5], rate: 160000 }
+];
+const M3 = [0, 1, 2];
+const staffCost = r => M3.map(i => r.fte[i] * r.rate + (r.piece ? r.piece[i] : 0));
+function servicesRows(c, D) {
+  return [
+    ['SIM-карты роутеров', D.sims, PR.simRouter.p],
+    ['Управление планшетами (MDM)', D.tabsAll, PR.mdm.p / 12],
+    ['Обслуживание касс (ОФД)', c.own, PR.ofd.p / 12],
+    ['Антивирус', D.comp, PR.antivirus.p / 12]
+  ];
+}
+const sumRows = a => a.reduce((s, r) => s + r[1] * r[2], 0);
+function consMonth(D) { return Math.ceil(D.sheets / 2500) * PR.paperBox.p + Math.ceil(D.sheets / PR.toner.y) * PR.toner.p + D.rolls * PR.roll.p + Math.ceil(D.perDay * 30 / 100) * PR.folderPack.p; }
+function plan() {
+  const A = calc('open'), B = calc('peak');
+  const buyA = A.total - A.stock, buyB = B.total - B.stock;
+  const cloud = PR.cloudProd.p + PR.cloudStand.p;
+  const servA = sumRows(servicesRows(A.c, A.D)), servB = sumRows(servicesRows(B.c, B.D));
+  const consA = A.stock, consB = consMonth(B.D);
+  const staff = STAFF.map(staffCost), sup = SUPPORT.map(staffCost);
+  const fot = M3.map(i => staff.reduce((s, r) => s + r[i], 0) + sup.reduce((s, r) => s + r[i], 0));
+  const rent = rentM();
+  const series = [
+    { k: 'buy', n: 'Закупка оснащения', col: 's1', v: [buyA, 0, 0] },
+    { k: 're', n: 'Дозаказ до сценария «Пик»', col: 's2', v: [0, Math.max(0, buyB - buyA), 0] },
+    { k: 'rent', n: 'Аренда', col: 's3', v: [rent, rent, rent] },
+    { k: 'fot', n: 'ФОТ', col: 's4', v: fot },
+    { k: 'cs', n: 'Расходники, связь и сервер', col: 's5', v: [consA + cloud, consB + servA + cloud, consB + servB + cloud] }
+  ];
+  const tot = M3.map(i => series.reduce((s, x) => s + x.v[i], 0));
+  const opex = M3.map(i => series[2].v[i] + series[3].v[i] + series[4].v[i]);
+  return { A: A, B: B, series: series, tot: tot, opex: opex, staff: staff, sup: sup, consA: consA, consB: consB, servA: servA, servB: servB, cloud: cloud };
+}
+
+/* ---------- Форматирование ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const nf = n => (Math.round(n * 10) / 10).toLocaleString('ru-RU');
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+const mln = (n, d) => (n / 1e6).toFixed(d === undefined ? 2 : d).replace('.', ',') + ' млн ₽';
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); };
+
+/* ---------- Левая колонка ---------- */
+function stepper(def, val, canUp) {
+  return '<div class="st"><span class="st-l">' + (def.c ? '<i style="background:var(--c-' + def.c + ')"></i>' : '') + esc(def.n) + '</span><span class="st-c">' +
+    '<button type="button" data-k="' + def.k + '" data-d="-1" aria-label="' + esc(def.n) + ': меньше"' + (val <= def.lim[0] ? ' disabled' : '') + '>−</button>' +
+    '<output aria-live="polite">' + val + '</output>' +
+    '<button type="button" data-k="' + def.k + '" data-d="1" aria-label="' + esc(def.n) + ': больше"' + (val >= def.lim[1] || !canUp ? ' disabled' : '') + '>+</button></span></div>';
+}
+function renderSide(R, PL) {
+  const c = R.c, D = R.D;
+  $('sc').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sc === S.sc)));
+  $('steps2').innerHTML = K2.map(d => stepper(d, c[d.k], D.seats < SEATS_MAX)).join('');
+  $('steps1').innerHTML = K1.map(d => stepper(d, c[d.k], true)).join('');
+  $('seatsLbl').textContent = D.seats + ' из ' + SEATS_MAX + ' мест';
+  $('agLbl').textContent = 'агентов: ' + D.agents;
+  $('o-win').value = S.O.win;
+  $('r-rPoint').value = S.R.rPoint; $('r-rHall').value = S.R.rHall;
+  $('v-rPoint').textContent = rub(S.R.rPoint); $('v-rHall').textContent = rub(S.R.rHall);
+  $('rentLbl').textContent = rub(rentM());
+  $('scName').textContent = SC[S.sc].n.toLowerCase();
+  $('kCapex').textContent = mln(R.total);
+  $('kCapexSplit').textContent = 'оснащение ' + mln(R.byBlk.f2 + R.byBlk.f1, 1).replace(' млн ₽', '') + ' · работы ' + mln(R.byBlk.wk, 1).replace(' млн ₽', '') + ' · резерв ' + mln(R.byBlk.rs, 1);
+  $('kJan').textContent = mln(PL.opex[1], 1);
+  $('kFeb').textContent = mln(PL.opex[2], 1);
+  $('kJanS').textContent = PL.A.D.seats + ' ' + plural(PL.A.D.seats, 'стол', 'стола', 'столов') + ' · «Открытие»';
+  $('kFebS').textContent = PL.B.D.seats + ' ' + plural(PL.B.D.seats, 'стол', 'стола', 'столов') + ' · «Пик»';
+  const ppl = D.people, f = $('occFill');
+  f.style.width = Math.min(100, ppl / LIMIT * 100) + '%';
+  f.className = ppl > LIMIT ? 'bad' : (ppl >= LIMIT - 4 ? 'warn' : '');
+  $('kOcc').textContent = ppl + ' / ' + LIMIT;
+  $('occCap').textContent = D.seats + ' сотр. + ' + D.clientDesks + ' клиентов у столов + ' + BENCH + ' на скамьях' + (ppl > LIMIT ? ' — превышение на ' + (ppl - LIMIT) : ', резерв ' + (LIMIT - ppl));
+  $('ins').innerHTML = insights(R, PL).slice(0, 3).map(x => '<li class="' + x[0] + '">' + x[1] + '</li>').join('');
+}
+function insights(R, PL) {
+  const c = R.c, D = R.D, out = [], A = assign(c);
+  if (D.people > LIMIT) out.push(['bad', '<b>Предел 50 человек превышен на ' + (D.people - LIMIT) + '.</b> Сократить столы или места ожидания.']);
+  if (c.own < c.bank) out.push(['warn', '<b>Окон «Документы 1» меньше, чем столов банка.</b> Основная сборка идёт у окна — очередь соберётся перед окнами.']);
+  if (A.over) out.push(['warn', '<b>Часть столов вынесена с маршрута.</b> Окна и столы банка не помещаются в свои проходы — поток перестаёт быть односторонним.']);
+  out.push(['', '<b>Конвейер ' + c.own + ' → ' + c.bank + '.</b> Окно «Документы 1» → стол банка → выход: один проход по кольцу, без возврата к окну.']);
+  out.push(['', '<b>Внизу ' + D.agents + ' ' + plural(D.agents, 'агент', 'агента', 'агентов') + ', наверху до ' + Math.min(BENCH, D.waitFree) + ' ожидающих.</b> Пост у лестницы пропускает по вызову на ТВ-табло.']);
+  out.push(['', '<b>Работы — ' + pct(R.byBlk.wk, R.total) + ' % сметы.</b> Свет, сеть и электрика делаются сразу на весь зал; столы докупаются.']);
+  return out;
+}
+
+/* ---------- Смета ---------- */
+function capexHtml(R) {
+  const total = R.total;
+  let h = '<thead><tr><th>Позиция</th><th class="r">Кол-во</th><th class="r">Цена</th><th class="r">Сумма</th><th class="r">Доля</th></tr></thead>';
+  BLOCKS.forEach(function (b) {
+    const secs = SECS.filter(s => s.b === b.id && (R.bySec[s.id] || 0) > 0 || (s.b === b.id && R.rows.some(r => r.it.s === s.id && r.q)));
+    const bOpen = !!S.open[b.id];
+    h += '<tbody><tr class="blk" data-tg="' + b.id + '" aria-expanded="' + bOpen + '" tabindex="0"><td><span class="chev">▸</span> ' + esc(b.t) +
+      '<small>' + secs.map(s => esc(s.t)).join(' · ') + (b.id === 'rs' ? ' · доставка и сборка · криптозащита · непредвиденные' : '') + '</small></td><td></td><td></td><td class="r">' + rub(R.byBlk[b.id]) + '</td>' +
+      '<td class="r"><span class="share">' + pct(R.byBlk[b.id], total) + ' %<i><b style="width:' + pct(R.byBlk[b.id], total) + '%"></b></i></span></td></tr>';
+    if (bOpen) {
+      secs.forEach(function (s) {
+        const sOpen = !!S.open[s.id], rows = R.rows.filter(r => r.it.s === s.id && r.q);
+        h += '<tr class="sec" data-tg="' + s.id + '" aria-expanded="' + sOpen + '" tabindex="0"><td><span class="chev">▸</span> ' + esc(s.t) + '</td><td class="r">' + rows.filter(r => r.on).length + ' поз.</td><td></td><td class="r">' + rub(R.bySec[s.id] || 0) + '</td><td class="r">' + pct(R.bySec[s.id] || 0, total) + ' %</td></tr>';
+        if (sOpen) rows.forEach(function (r) {
+          const it = r.it, note = [it.d, r.m, r.how ? 'Расчёт: ' + r.how + '.' : ''].filter(Boolean).join(' ');
+          h += '<tr class="it' + (r.on ? '' : ' off') + '"><td>' + (it.opt ? '<input type="checkbox" data-x="' + it.id + '"' + (r.on ? ' checked' : '') + ' aria-label="Учитывать: ' + esc(it.n) + '">' : '') + esc(it.n) +
+            (it.opt ? '<span class="tag opt">опция</span>' : '') + (r.est ? '<span class="tag">оценка</span>' : '') + (note ? '<small>' + esc(note) + '</small>' : '') + '</td>' +
+            '<td class="r">' + nf(r.q) + ' ' + it.u + '</td><td class="r">' + rub(r.price) + '</td><td class="r">' + rub(r.sum) + '</td><td></td></tr>';
+        });
+      });
+      if (b.id === 'rs') {
+        h += '<tr class="calc"><td>Доставка и сборка мебели · 7 %<small>от стоимости мебели ' + rub(R.furn) + '</small></td><td></td><td></td><td class="r">' + rub(R.deliv) + '</td><td class="r">' + pct(R.deliv, total) + ' %</td></tr>';
+        h += '<tr class="calc' + (R.crypto ? '' : ' off') + '"><td><input type="checkbox" data-x="crypto"' + (R.crypto ? ' checked' : '') + ' aria-label="Учитывать криптозащиту">Криптозащита для подключения к госсистемам<span class="tag">оценка</span><small>при необходимости; по финмодели от 12.11.2026</small></td><td></td><td></td><td class="r">' + rub(R.crypto) + '</td><td class="r">' + pct(R.crypto, total) + ' %</td></tr>';
+        h += '<tr class="calc"><td>Непредвиденные расходы · 10 %<small>от оснащения, работ, доставки и криптозащиты</small></td><td></td><td></td><td class="r">' + rub(R.cont) + '</td><td class="r">' + pct(R.cont, total) + ' %</td></tr>';
+      }
+    }
+    h += '</tbody>';
+  });
+  h += '<tfoot><tr><td>Итого под ключ · ' + esc(SC[S.sc].n.toLowerCase()) + ', ' + R.D.seats + ' ' + plural(R.D.seats, 'место', 'места', 'мест') + ' и ' + R.D.agents + ' ' + plural(R.D.agents, 'агент', 'агента', 'агентов') + '</td><td></td><td></td><td class="r">' + rub(total) + '</td><td class="r">100 %</td></tr></tfoot>';
+  return h;
+}
+
+/* ---------- План ---------- */
+function planChart(PL) {
+  const svg = $('planChart'), Wd = 760, rowH = 54, top = 10, left = 108, right = 92, Hh = top + rowH * 3 + 26;
+  const max = Math.max.apply(null, PL.tot), step = max > 12e6 ? 2e6 : (max > 6e6 ? 1e6 : 5e5);
+  const axMax = Math.ceil(max / step) * step, sx = v => left + v / axMax * (Wd - left - right);
+  const months = [['Декабрь', 'подготовка'], ['Январь', '«Открытие»'], ['Февраль', '«Пик»']];
+  let o = '';
+  for (let v = 0; v <= axMax + 1; v += step) {
+    o += '<line class="grid" x1="' + sx(v) + '" y1="' + top + '" x2="' + sx(v) + '" y2="' + (top + rowH * 3) + '"/>';
+    o += '<text class="ax" x="' + sx(v) + '" y="' + (top + rowH * 3 + 16) + '" text-anchor="middle">' + (v / 1e6).toLocaleString('ru-RU') + (v ? '' : ' млн ₽') + '</text>';
+  }
+  M3.forEach(function (i) {
+    const y = top + rowH * i + (rowH - 24) / 2;
+    o += '<text class="lb" x="0" y="' + (y + 11) + '">' + months[i][0] + '</text><text class="lb2" x="0" y="' + (y + 25) + '">' + months[i][1] + '</text>';
+    const segs = PL.series.filter(s => s.v[i] > 0);
+    let x = left;
+    segs.forEach(function (s, k) {
+      const w = s.v[i] / axMax * (Wd - left - right), last = k === segs.length - 1, ww = Math.max(0.5, w - (last ? 0 : 2));
+      const tip = esc(months[i][0] + ': ' + s.n + ' — ' + rub(s.v[i]));
+      if (last) {
+        const r = Math.min(4, ww);
+        o += '<path class="sg" tabindex="0" data-tip="' + tip + '" fill="var(--' + s.col + ')" d="M' + x + ' ' + y + 'h' + (ww - r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r + 'v' + (24 - 2 * r) + 'a' + r + ' ' + r + ' 0 0 1 -' + r + ' ' + r + 'h-' + (ww - r) + 'z"><title>' + tip + '</title></path>';
+      } else {
+        o += '<rect class="sg" tabindex="0" data-tip="' + tip + '" x="' + x + '" y="' + y + '" width="' + ww + '" height="24" fill="var(--' + s.col + ')"><title>' + tip + '</title></rect>';
+      }
+      x += w;
+    });
+    o += '<text class="val" x="' + (x + 8) + '" y="' + (y + 16) + '">' + mln(PL.tot[i], 1) + '</text>';
+  });
+  svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + Hh);
+  svg.innerHTML = o;
+  $('planLeg').innerHTML = PL.series.map(s => '<span><i style="background:var(--' + s.col + ')"></i>' + esc(s.n) + '</span>').join('');
+}
+function planTable(PL) {
+  const cells = a => a.map(v => '<td class="r">' + (v ? rub(v) : '—') + '</td>').join('') + '<td class="r">' + rub(a[0] + a[1] + a[2]) + '</td>';
+  let h = '<thead><tr><th>Статья</th><th class="r">Декабрь 2026<small>подготовка</small></th><th class="r">Январь 2027<small>' + PL.A.D.seats + ' столов, ' + SC.open.perDay + ' клиентов/день</small></th><th class="r">Февраль 2027<small>' + PL.B.D.seats + ' столов, ' + SC.peak.perDay.toLocaleString('ru-RU') + ' клиентов/день</small></th><th class="r">Итого</th></tr></thead><tbody>';
+  const desc = {
+    buy: 'Оснащение, работы и пусковой резерв под «Открытие» — на весь зал по инженерной части.',
+    re: 'Мебель и техника до сценария «Пик», заказ до середины января.',
+    rent: POINTS + ' точки по ' + rub(S.R.rPoint) + ' на 1-м этаже + зал 2-го этажа ' + rub(S.R.rHall) + '.',
+    fot: 'Персонал точки по штатной модели и обеспечивающие должности.',
+    cs: 'Расходники на месяц вперёд, SIM-карты роутеров, MDM, ОФД, антивирус, сервер в Yandex Cloud.'
+  };
+  PL.series.forEach(function (s) {
+    const grp = s.k === 'fot' || s.k === 'cs', op = !!S.open['pl-' + s.k];
+    h += '<tr class="' + (grp ? 'grp' : '') + '"' + (grp ? ' data-tg="pl-' + s.k + '" aria-expanded="' + op + '" tabindex="0"' : '') + '><td><i class="sw" style="background:var(--' + s.col + ')"></i>' + (grp ? '<span class="chev">▸</span> ' : '') + '<b>' + esc(s.n) + '</b><small>' + esc(desc[s.k]) + '</small></td>' + cells(s.v) + '</tr>';
+    if (grp && op && s.k === 'fot') {
+      STAFF.forEach(function (r, k) { h += '<tr class="sub"><td>' + esc(r.n) + '<small>' + esc(r.f) + ' Ставок: ' + r.fte.map(nf).join(' / ') + '</small></td>' + cells(PL.staff[k]) + '</tr>'; });
+      SUPPORT.forEach(function (r, k) { h += '<tr class="sub"><td>' + esc(r.n) + '<small>' + esc(r.f) + ' Ставок: ' + r.fte.map(nf).join(' / ') + ', ставка ' + rub(r.rate) + '</small></td>' + cells(PL.sup[k]) + '</tr>'; });
+    }
+    if (grp && op && s.k === 'cs') {
+      h += '<tr class="sub"><td>Расходники на следующий месяц<small>бумага, картриджи, лента, папки</small></td>' + cells([PL.consA, PL.consB, PL.consB]) + '</tr>';
+      h += '<tr class="sub"><td>Связь и обслуживание<small>SIM-карты роутеров, MDM, ОФД, антивирус</small></td>' + cells([0, PL.servA, PL.servB]) + '</tr>';
+      h += '<tr class="sub"><td>Сервер в Yandex Cloud<small>рабочий сервер ' + rub(PR.cloudProd.p) + ' и стенд ' + rub(PR.cloudStand.p) + ' в месяц</small></td>' + cells([PL.cloud, PL.cloud, PL.cloud]) + '</tr>';
+    }
+  });
+  h += '</tbody><tfoot><tr class="opx"><td>в том числе OPEX: аренда, ФОТ, расходники и сервисы</td>' + cells(PL.opex) + '</tr><tr><td>Итого платежей</td>' + cells(PL.tot) + '</tr></tfoot>';
+  return h;
+}
+
+/* ---------- Схема зала ---------- */
+const DESKS = (function () {
+  const w = 800, side = [0, w, 2 * w + 800, 6800, 6800 + w], out = [];
+  side.forEach((x, i) => out.push({ id: 'P0' + (i + 1), x: x, y: 1000, row: 'top' }));
+  for (let i = 0; i < 10; i++) out.push({ id: 'P' + String(i + 6).padStart(2, '0'), x: 100 + i * w, y: 3900, row: 'mid' });
+  side.forEach((x, i) => out.push({ id: 'P' + (16 + i), x: x, y: 6800, row: 'bot' }));
+  return out;
+})();
+const ORDER = {
+  senior: ['P05'],
+  notary: ['P16', 'P06'],
+  bank: ['P04', 'P03', 'P02', 'P01', 'P15', 'P14', 'P13', 'P12'],
+  own: ['P20', 'P19', 'P18', 'P17', 'P11', 'P10', 'P09', 'P08', 'P07', 'P06']
+};
+function assign(c) {
+  const m = {}; let over = 0;
+  function take(t, n) {
+    ORDER[t].forEach(function (id) { if (n > 0 && !m[id]) { m[id] = t; n--; } });
+    DESKS.forEach(function (d) { if (n > 0 && !m[d.id]) { m[d.id] = t; n--; if (t === 'own' || t === 'bank') over++; } });
+  }
+  take('senior', c.senior); take('notary', c.notary); take('bank', c.bank); take('own', c.own);
+  return { m: m, over: over };
+}
+function planSvg(c) {
+  const Sc = 0.05, RX = 88, RY = 40, Wm = 15950 * Sc, Hm = 8450 * Sc;
+  const cx = RX + 2500 * Sc, tx = RX + 12950 * Sc, A = assign(c), m = A.m, dw = 800 * Sc;
+  const y = mm => RY + mm * Sc;
+  let o = '<svg viewBox="0 0 920 505" role="img" aria-label="Схема зала 2.101 в масштабе: лестница и скамьи слева, три ряда столов, техзона справа; цвет стола — роль, пунктир — маршрут клиента">';
+  o += '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="pl-ah" d="M0 0L10 5L0 10z"/></marker></defs>';
+  o += '<rect class="pl-stairs" x="14" y="' + RY + '" width="74" height="' + Hm + '"/>';
+  for (let yy = RY + 72; yy < RY + Hm - 4; yy += 15) o += '<line class="pl-step" x1="14" y1="' + yy + '" x2="88" y2="' + yy + '"/>';
+  o += '<text class="pl-l mid" transform="translate(51 ' + (RY + 262) + ') rotate(-90)">лестница с 1-го этажа</text>';
+  o += '<rect class="pl-room" x="' + RX + '" y="' + RY + '" width="' + Wm + '" height="' + Hm + '"/>';
+  o += '<rect class="pl-zone" x="' + (RX + 1) + '" y="' + (RY + 1) + '" width="' + (2500 * Sc - 1) + '" height="' + (Hm - 2) + '"/>';
+  o += '<rect class="pl-zone" x="' + tx + '" y="' + (RY + 1) + '" width="' + (3000 * Sc - 1) + '" height="' + (Hm - 2) + '"/>';
+  o += '<rect class="pl-aisle" x="' + cx + '" y="' + y(2100) + '" width="' + (10450 * Sc) + '" height="' + (1150 * Sc) + '"/>';
+  o += '<rect class="pl-aisle" x="' + cx + '" y="' + y(5150) + '" width="' + (10450 * Sc) + '" height="' + (1150 * Sc) + '"/>';
+  [3800, 8800].forEach(function (x) {
+    o += '<rect class="pl-res" x="' + (cx + x * Sc) + '" y="' + y(150) + '" width="' + (1650 * Sc) + '" height="' + (850 * Sc) + '"/>';
+    o += '<rect class="pl-res" x="' + (cx + x * Sc) + '" y="' + y(7400) + '" width="' + (1650 * Sc) + '" height="' + (850 * Sc) + '"/>';
+  });
+  o += '<text class="pl-l mid" x="' + (cx + 4625 * Sc) + '" y="' + y(650) + '">пожарный кран</text>';
+  o += '<rect class="pl-col" x="' + (cx + 5450 * Sc) + '" y="' + RY + '" width="25" height="23"/><rect class="pl-col" x="' + (cx + 5450 * Sc) + '" y="' + (RY + Hm - 23) + '" width="25" height="23"/>';
+  /* скамьи */
+  [[115, 255], [267, 407]].forEach(function (b) {
+    o += '<rect class="pl-bench" x="' + (RX + 16) + '" y="' + (RY + b[0]) + '" width="30" height="' + (b[1] - b[0]) + '" rx="3"/>';
+    for (let k = 1; k < 5; k++) { const yy = RY + b[0] + k * (b[1] - b[0]) / 5; o += '<line class="pl-step" x1="' + (RX + 16) + '" y1="' + yy + '" x2="' + (RX + 46) + '" y2="' + yy + '"/>'; }
+  });
+  o += '<text class="pl-l mid strong" transform="translate(' + (RX + 62) + ' ' + (RY + 262) + ') rotate(-90)">ОЖИДАНИЕ · 10 МЕСТ</text>';
+  /* столы */
+  DESKS.forEach(function (d) {
+    const t = m[d.id] || 'free', x = cx + d.x * Sc, yy = y(d.y);
+    let vy, sy;
+    if (d.row === 'top') { sy = 575; vy = 1850; }
+    else if (d.row === 'bot') { sy = 7825; vy = 6550; }
+    else if (t === 'bank') { sy = 4825; vy = 3575; }
+    else { sy = 3575; vy = 4825; }
+    if (t !== 'free') o += '<circle class="pl-st" cx="' + (x + dw / 2) + '" cy="' + y(sy) + '" r="5"/>';
+    if (t !== 'free' && t !== 'senior') o += '<circle class="pl-vis" cx="' + (x + dw / 2) + '" cy="' + y(vy) + '" r="5"/>';
+    o += '<rect class="pl-desk ' + t + '" x="' + (x + 1) + '" y="' + yy + '" width="' + (dw - 2) + '" height="30" rx="3"/>';
+    o += '<text class="pl-t' + (t === 'free' ? ' free' : '') + '" x="' + (x + dw / 2) + '" y="' + (yy + 19) + '">' + d.id.slice(1) + '</text>';
+  });
+  /* колонны питания */
+  [100 + 3 * 800, 100 + 7 * 800].forEach(function (x) { const px = cx + x * Sc, py = y(3900) - 9; o += '<rect class="pl-pole" x="' + (px - 4.5) + '" y="' + (py - 4.5) + '" width="9" height="9" transform="rotate(45 ' + px + ' ' + py + ')"/>'; });
+  /* техзона */
+  o += '<line class="pl-wall" x1="' + tx + '" y1="' + RY + '" x2="' + tx + '" y2="' + (RY + 111) + '"/><line class="pl-wall" x1="' + tx + '" y1="' + (RY + 156) + '" x2="' + tx + '" y2="' + (RY + Hm) + '"/>';
+  o += '<path class="pl-door" d="M' + tx + ' ' + (RY + 111) + 'L' + (tx + 45) + ' ' + (RY + 111) + 'A45 45 0 0 1 ' + tx + ' ' + (RY + 156) + '"/>';
+  o += '<rect class="pl-board" x="' + (tx - 6) + '" y="' + (RY + 186) + '" width="5" height="50"/><text class="pl-l" x="' + (tx - 10) + '" y="' + (RY + 182) + '" text-anchor="end">табло 65″</text>';
+  o += '<rect class="pl-furn" x="' + (tx + 14) + '" y="' + (RY + 6) + '" width="108" height="24"/><text class="pl-l mid" x="' + (tx + 68) + '" y="' + (RY + 22) + '">шкафчики</text>';
+  o += '<rect class="pl-furn" x="' + (tx + 14) + '" y="' + (RY + Hm - 30) + '" width="108" height="24"/><text class="pl-l mid" x="' + (tx + 68) + '" y="' + (RY + Hm - 14) + '">шкафчики</text>';
+  o += '<rect class="pl-furn" x="' + (tx + 8) + '" y="' + (RY + 190) + '" width="20" height="150"/><text class="pl-l mid" transform="translate(' + (tx + 22) + ' ' + (RY + 265) + ') rotate(-90)">вешала 4 м</text>';
+  o += '<rect class="pl-furn" x="' + (tx + 96) + '" y="' + (RY + 200) + '" width="40" height="30"/><text class="pl-l mid" x="' + (tx + 116) + '" y="' + (RY + 219) + '">IT</text>';
+  o += '<rect class="pl-furn" x="' + (tx + 60) + '" y="' + (RY + 244) + '" width="76" height="40"/><text class="pl-l mid" x="' + (tx + 98) + '" y="' + (RY + 262) + '">принтер,</text><text class="pl-l mid" x="' + (tx + 98) + '" y="' + (RY + 275) + '">кулер</text>';
+  o += '<rect class="pl-furn" x="' + (tx + 78) + '" y="' + (RY + 300) + '" width="58" height="50" stroke-dasharray="3 2"/><text class="pl-l mid" x="' + (tx + 107) + '" y="' + (RY + 329) + '">кабина</text>';
+  o += '<text class="pl-l mid strong" x="' + (tx + 75) + '" y="' + (RY + 78) + '">ТЕХЗОНА</text><text class="pl-l mid" x="' + (tx + 75) + '" y="' + (RY + 93) + '">сейфы, зарядка</text>';
+  /* маршрут клиента: вход → проход 2 → окно → разворот → проход 1 → стол банка → выход */
+  const a2 = y(5725), a1 = y(2675), turn = cx + 8100 * Sc + 52, inX = RX + 82, outX = cx - 8;
+  const seg = (x1, y1, x2, y2) => '<line class="pl-fl" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" marker-end="url(#ah)"/>';
+  o += seg(36, RY + 50, inX, RY + 50) + seg(inX, RY + 50, inX, a2 - 2) + seg(inX, a2, turn - 2, a2) + seg(turn, a2, turn, a1 + 2) + seg(turn, a1, outX + 2, a1) + seg(outX, a1, outX, RY + 22 + 2) + seg(outX, RY + 22, 30, RY + 22);
+  o += '<text class="pl-fl-l" x="' + (cx + 40) + '" y="' + (a2 - 6) + '">проход 2 · 1,15 м · к окнам «Документы 1» →</text>';
+  o += '<text class="pl-fl-l" x="' + (cx + 40) + '" y="' + (a1 - 6) + '">← проход 1 · 1,15 м · от стола банка к выходу (эвакуационный)</text>';
+  o += '<text class="pl-fl-l" transform="translate(' + (turn + 12) + ' ' + ((a1 + a2) / 2 + 30) + ') rotate(-90)">разворот 2,35 м</text>';
+  o += '<text class="pl-l" x="34" y="' + (RY + 16) + '">выход</text><text class="pl-l" x="34" y="' + (RY + 66) + '">вход</text>';
+  /* размеры и масштаб */
+  const dy = RY + Hm + 16;
+  [[RX, cx, '2,5 м'], [cx, tx, 'зал с рабочими местами · 10,45 м'], [tx, RX + Wm, '3,0 м']].forEach(function (s) {
+    o += '<line class="pl-dim" x1="' + (s[0] + 3) + '" y1="' + dy + '" x2="' + (s[1] - 3) + '" y2="' + dy + '"/>';
+    o += '<line class="pl-dim" x1="' + (s[0] + 3) + '" y1="' + (dy - 4) + '" x2="' + (s[0] + 3) + '" y2="' + (dy + 4) + '"/><line class="pl-dim" x1="' + (s[1] - 3) + '" y1="' + (dy - 4) + '" x2="' + (s[1] - 3) + '" y2="' + (dy + 4) + '"/>';
+    o += '<text class="pl-l mid" x="' + ((s[0] + s[1]) / 2) + '" y="' + (dy + 16) + '">' + s[2] + '</text>';
+  });
+  o += '<text class="pl-l mid" transform="translate(' + (RX + Wm + 16) + ' ' + (RY + Hm / 2) + ') rotate(-90)">8,45 м</text>';
+  const sbY = dy + 34, sb0 = 14;
+  o += '<line class="pl-dim" x1="' + sb0 + '" y1="' + sbY + '" x2="' + (sb0 + 100) + '" y2="' + sbY + '"/>';
+  [0, 50, 100].forEach(v => { o += '<line class="pl-dim" x1="' + (sb0 + v) + '" y1="' + (sbY - 4) + '" x2="' + (sb0 + v) + '" y2="' + (sbY + 4) + '"/>'; });
+  o += '<text class="pl-l" x="' + (sb0 + 106) + '" y="' + (sbY + 4) + '">0 · 1 · 2 м</text>';
+  o += '<circle class="pl-st" cx="230" cy="' + sbY + '" r="4"/><text class="pl-l" x="238" y="' + (sbY + 4) + '">сотрудник</text><circle class="pl-vis" cx="312" cy="' + sbY + '" r="4"/><text class="pl-l" x="320" y="' + (sbY + 4) + '">клиент</text>';
+  return o + '</svg>';
+}
+function renderLayout(R) {
+  const c = R.c, D = R.D, A = assign(c);
+  $('plan').innerHTML = planSvg(c);
+  const free = SEATS_MAX - D.seats;
+  $('planLegend').innerHTML = [['own', 'Окна «Документы 1»', c.own], ['bank', 'Столы банка', c.bank], ['notary', 'Нотариус', c.notary], ['senior', 'Старший смены', c.senior]]
+    .filter(x => x[2]).map(x => '<span><i style="background:var(--c-' + x[0] + ')"></i>' + x[1] + ' — ' + x[2] + '</span>').join('') +
+    (free ? '<span><i style="background:var(--surface);border:1px dashed var(--line)"></i>Свободно — ' + free + '</span>' : '') +
+    '<span><i style="background:var(--m-warn);transform:rotate(45deg);border-radius:1px"></i>Колонна питания</span>';
+  $('chain').innerHTML =
+    '<li><b>Лента выдачи багажа</b><span>Мобильные агенты: ' + c.belt + ' · Tab Active5</span><small>Встреча рейса, QR-талон в электронную очередь</small></li>' +
+    '<li><b>Стойка прилёта · 2 м²</b><span>Агентов: ' + c.arr + ' · Lenovo, NFC-ридер, роутер</span><small>Талоны, вопросы, клиенты без талона</small></li>' +
+    '<li><b>Пост у лестницы · 2 м²</b><span>Агентов: ' + c.stairs + ' · ТВ-табло вызова</span><small>Пропуск наверх по вызову, хранение багажа</small></li>' +
+    '<li class="up"><b>2-й этаж</b><span>До ' + Math.min(BENCH, D.waitFree) + ' ожидающих на скамьях</span><small>Окно «Документы 1» → стол банка → выход</small></li>';
+  $('buf').innerHTML = '<b>Механика буфера.</b> Агенты у ленты и на стойках выдают QR-талон в электронную очередь. Пост у лестницы пропускает на 2-й этаж строго по вызову номера на нижнем ТВ-табло; наверху ожидают не более 10 человек на скамьях, багаж остаётся в зоне хранения у поста. Табло показывает только номер талона и окно.';
+  $('depLine').innerHTML = '<b>Точка в зоне вылета · 2 м².</b> Агентов: ' + c.dep + '. Тот же стационарный комплект: Lenovo, NFC-ридер, роутер; обслуживание улетающих клиентов.';
+  const s = id => rub(R.bySec[id] || 0);
+  const sumIds = ids => rub(R.rows.filter(r => r.on && ids.indexOf(r.it.id) >= 0).reduce((a, r) => a + r.sum, 0));
+  const DEC = [
+    ['Освещение зала (48 точек)', 'Существующие светильники демонтированы. Для качественного сканирования паспортов заложено 30 потолочных и 18 подвесных светильников над рабочими рядами.', 'Свет: светильники и монтаж', sumIds(['downlight', 'linear', 'emerg', 'lightInstall'])],
+    ['Питание центрального ряда', 'Десять столов стоят в 3–4 м от стен; кабель по полу пересёк бы эвакуационные проходы. Питание и сеть спускаются с потолка по двум колоннам и расходятся под столами.', 'Колонны, короб и лоток', sumIds(['pole', 'trunk'])],
+    ['Эргономика столов (80 × 60 см)', 'При глубине 60 см монитор 24″ съедает рабочее пространство и перекрывает визуальный контакт с клиентом. Стандарт окна — планшет Lenovo 12,7″ на подставке с клавиатурой и подвесной ящик вместо тумбы.', 'Окна «Документы 1»', s('win')],
+    ['Линейный маршрут', 'Клиент идёт по кольцу: проход 2 к окну «Документы 1», разворот в конце центрального ряда, проход 1 к столу банка и выход. Встречных потоков и возврата к окну нет.', 'Мебель зала', s('hall')],
+    ['Предел 50 человек', 'Одновременно в зале: ' + D.seats + ' сотрудников, ' + D.clientDesks + ' клиентов у столов и до 10 ожидающих. Вход наверх — по вызову с табло у лестницы, багаж остаётся на 1-м этаже.', 'Пост у лестницы и багаж', s('stairs')],
+    ['Табло очереди', 'От скамей до перегородки техзоны 10–13 м. Основное табло — 65″ на перегородке; второй экран 55″ у скамей — опция.', 'Табло 65″', rub(PR.tvSet65.p)],
+    ['Выделение техзоны', 'Монтаж глухой перегородки с дверью требует установки отдельных датчиков пожарной сигнализации и обновления плана эвакуации.', 'Техзона и пожарная безопасность', s('zone')],
+    ['Хранение личных вещей', 'Базовый модуль на 28 ячеек покрывает только одну смену в пик; для бесшовной пересменки добавлена опция второй секции локеров.', 'Техзона: хранение', s('staffz')],
+    ['Стационарные точки 1-го этажа (3 × 2 м²)', 'Комплект стационарной стойки 1-го этажа: планшет Lenovo 12,7″ в связке со стационарным роутером и внешним NFC/чип-ридером паспортов. Пост у лестницы работает с талонами и обходится без ридера.', 'Стойки прилёта, вылета и пост', rub((R.bySec.arr || 0) + (R.bySec.dep || 0) + (R.bySec.stairs || 0))],
+    ['Связь для клиентов', 'У прибывших ещё нет российской SIM-карты, а согласия они читают в своём телефоне. Гостевая сеть Wi‑Fi отделена от рабочей.', 'Сеть, СКС и видеонаблюдение', s('net')]
+  ];
+  $('dec').innerHTML = DEC.map(d => '<li><b>' + esc(d[0]) + '</b>' + esc(d[1]) + '<span class="ln"><span>' + esc(d[2]) + '</span><b>' + d[3] + '</b></span></li>').join('');
+}
+
+/* ---------- Дорожная карта ---------- */
+const T0 = Date.UTC(2026, 10, 30), DAYS = 119;   /* 30.11.2026 — 28.03.2027 */
+const day = (y, mo, d) => Math.round((Date.UTC(y, mo - 1, d) - T0) / 864e5);
+const ROAD = [
+  { g: 'Аэропорт' },
+  { n: 'Договор аренды: зал 2-го этажа и три точки 1-го этажа', d: 'работы в зале, завоз, пропуска', s: 0, mn: 21, mx: 56, crit: 1 },
+  { n: 'Согласование вывесок, мест под табло и стойки', d: 'навигация до лестницы', s: 14, mn: 28, mx: 49 },
+  { g: 'Пожарная безопасность' },
+  { n: 'Обмер и утверждение расстановки', d: 'заказ мебели', s: 0, mn: 14, mx: 28 },
+  { n: 'Проект и работы: свет, электрика, СКС, перегородка, сигнализация', d: 'открытие зала', s: 21, mn: 42, mx: 70, crit: 1 },
+  { g: 'Таможенная зона' },
+  { n: 'Допуск в зону выдачи багажа: пропуска, перечень технических средств', d: 'до допуска — встреча на выходе из таможенного коридора', s: 0, mn: 28, mx: 63 },
+  { g: 'Поставки' },
+  { n: 'Техника из Китая: проба 2–3 недели, партия 3–5 недель', d: 'рабочие места на окнах', s: 0, mn: 42, mx: 63 },
+  { n: 'Мебель и техника в России', d: 'после утверждения расстановки', s: 14, mn: 14, mx: 28 },
+  { g: 'Юридическое и партнёры' },
+  { n: 'Юрлицо, расчётный счёт, касса и приём карт', d: 'оплата у окна', s: 0, mn: 21, mx: 35 },
+  { n: 'Договоры с банком, операторами связи, страховой, нотариусом', d: 'карты, SIM, полисы', s: 14, mn: 21, mx: 42 },
+  { n: 'Заключения юристов по персональным данным', d: 'работа с реальными клиентами', s: 0, mn: 14, mx: 42 },
+  { g: 'Персонал' },
+  { n: 'Набор, обучение и пропуска персонала', d: 'выход смен', s: 14, mn: 21, mx: 35 }
+];
+const MS = [
+  { t: 'band', a: day(2027, 1, 22), b: day(2027, 1, 25), l: '22–25 янв · последняя отгрузка из Китая', c: 'var(--m-bad)' },
+  { t: 'line', a: day(2027, 2, 6), l: '6 фев · Китайский Новый год', c: 'var(--m-warn)' }
+];
+const dfmt = n => { const d = new Date(T0 + n * 864e5); return d.getUTCDate() + ' ' + ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'][d.getUTCMonth()]; };
+function renderRoad() {
+  const P = n => (n / DAYS * 100).toFixed(3) + '%';
+  const months = [[day(2026, 12, 1), 'Декабрь'], [day(2027, 1, 1), 'Январь'], [day(2027, 2, 1), 'Февраль'], [day(2027, 3, 1), 'Март']];
+  const bg = months.map(m => '<span class="g-ml" style="left:' + P(m[0]) + '"></span>').join('') +
+    MS.map(m => '<span class="g-ms ' + m.t + '" style="left:' + P(m.a) + (m.t === 'band' ? ';width:' + P(m.b - m.a + 1) : '') + '"></span>').join('') +
+    '<span class="g-ms today" style="left:0"></span>';
+  let h = '<div class="g-row g-head"><div class="g-lab"><b>Этап</b><small>что от него зависит</small></div><div class="g-tl">' + bg +
+    months.map(m => '<span class="g-m" style="left:' + P(m[0]) + '"><b>' + m[1] + '</b></span>').join('') +
+    '<span class="g-op" style="left:' + P(day(2027, 1, 1)) + ';width:calc(' + P(31) + ' - 3px)">модель: «Открытие»</span>' +
+    '<span class="g-op" style="left:' + P(day(2027, 2, 1)) + ';width:calc(' + P(28) + ' - 3px)">модель: «Пик»</span></div></div>';
+  ROAD.forEach(function (r) {
+    if (r.g) { h += '<div class="g-row gr"><div class="g-grp">' + esc(r.g) + '</div><div class="g-tl">' + bg + '</div></div>'; return; }
+    h += '<div class="g-row"><div class="g-lab">' + esc(r.n) + '<small>' + esc(r.d) + '</small></div><div class="g-tl">' + bg +
+      '<span class="g-bar' + (r.crit ? ' crit' : '') + '" style="left:' + P(r.s) + ';width:' + P(r.mx) + '"><span class="mn" style="width:' + (r.mn / r.mx * 100) + '%"></span><span class="mx" style="width:' + (100 - r.mn / r.mx * 100) + '%"></span>' +
+      '<em>' + Math.round(r.mn / 7) + '–' + Math.round(r.mx / 7) + ' нед · ' + dfmt(r.s + r.mn) + ' – ' + dfmt(r.s + r.mx) + '</em></span></div></div>';
+  });
+  $('gantt').innerHTML = h;
+  const w = ROAD[5], cMin = w.s + w.mn, cMax = w.s + w.mx;
+  $('critNote').innerHTML = '<b>Критический путь: договор аренды → проект и работы в зале.</b> При договоре за 3 недели зал готов ' + dfmt(cMin) + ' – ' + dfmt(cMax) + '. Работа в январе по модели требует сократить эти сроки с аэропортом и подрядчиком либо сдвинуть план на месяц.';
+}
+const CHECKS = [
+  ['Срок открытия.', 'По типовым срокам договора и работ зал готов не раньше начала февраля — подтвердить сроки с аэропортом или сдвинуть план.'],
+  ['Аэропорт.', 'Какие работы выполняет арендодатель (свет, электрика, сеть, пожарная сигнализация, гостевой Wi‑Fi); входят ли коммунальные платежи в аренду.'],
+  ['Пожарная служба аэропорта.', 'Число огнетушителей, перегородка техзоны, план эвакуации.'],
+  ['Служба безопасности аэропорта.', 'Хранение багажа клиентов у поста на 1-м этаже.'],
+  ['Таможенная зона.', 'Сроки и стоимость пропусков агентов; планшеты, принтеры и роутеры — в перечне технических средств.'],
+  ['Китай.', 'Пробная закупка — сейчас; отгрузка партии — не позднее 22–25 января 2027 (Китайский Новый год — 6 февраля).'],
+  ['Версия Lenovo.', 'Idea Tab Pro (сервисы Google нужны программе для распознавания паспорта и QR) или Xiaoxin; на пробном экземпляре — сайты операторов связи, печать A4, зарядка со сканером.'],
+  ['Чтение чипа паспорта.', 'Внешний NFC-ридер на Lenovo требует доработки программы: готового решения у производителя ридера нет.'],
+  ['Принтер талонов.', 'Подтвердить у Mertech модель на замену MPRINT E200: в одной из карточек отмечено снятие с производства.'],
+  ['Касса.', 'На каждом окне или одна-две на зал; приём наличных; срок фискального накопителя 15 или 36 месяцев — решение бухгалтера.'],
+  ['Криптозащита.', 'Нужна ли для подключения к госсистемам и в каком объёме.'],
+  ['Формулировки для юриста.', 'Тексты вывесок, видеозапись столов, опознавание пользователей гостевого Wi‑Fi, доступ к данным клиентов из-за рубежа.'],
+  ['Банк.', 'Свет и тишина для биометрии в открытом зале, собственный канал связи; обслуживание маломобильных клиентов на 1-м этаже — лифта нет.'],
+  ['Экраны.', 'Бытовые телевизоры или панели для круглосуточной работы — от 104 тыс. ₽ за 55″; согласовать с аэропортом содержание табло.']
+];
+function renderChecks() {
+  const done = CHECKS.filter((q, i) => S.q[i]).length;
+  $('qCount').textContent = 'закрыто ' + done + ' из ' + CHECKS.length;
+  $('checks').innerHTML = CHECKS.map((q, i) => '<li><label><input type="checkbox" data-q="' + i + '"' + (S.q[i] ? ' checked' : '') + '><span><b>' + esc(q[0]) + '</b> ' + esc(q[1]) + '</span></label></li>').join('');
+}
+$('basis').textContent = 'Основание расчёта: расстановка «вариант C» помещения 2.101 (15,95 × 8,45 м, 133,7 м², 20 мест, предел 50 человек), фотографии антресоли и стоек, штатная модель от 20.11.2026, финмодель от 12.11.2026, смета счётчиков посетителей от 12.10.2026. Цены облака — прайс Yandex Cloud с 30.04.2026.';
+
+/* ---------- Экспорт в Excel (CSV, разделитель «;») ---------- */
+function download(name, rows) {
+  const csv = '﻿' + rows.map(r => r.map(function (v) {
+    if (typeof v === 'number') return String(Math.round(v * 100) / 100).replace('.', ',');
+    const s = String(v == null ? '' : v);
+    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportCapex() {
+  const R = calc(S.sc), rows = [['«Документы 1» · Жуковский · смета запуска · ' + SC[S.sc].n + ' · ' + R.D.seats + ' мест, ' + R.D.agents + ' агентов'], [], ['Блок', 'Раздел', 'Позиция', 'Кол-во', 'Ед.', 'Цена, ₽', 'Сумма, ₽', 'Примечание']];
+  SECS.forEach(function (s) {
+    const b = BLOCKS.find(x => x.id === s.b);
+    R.rows.filter(r => r.it.s === s.id && r.q && r.on).forEach(r => rows.push([b.t, s.t, r.it.n, r.q, r.it.u, r.price, r.sum, (r.est ? 'оценка. ' : '') + (r.m || '')]));
+  });
+  rows.push(['Пусковой резерв', '', 'Доставка и сборка мебели, 7 %', '', '', '', R.deliv, '']);
+  rows.push(['Пусковой резерв', '', 'Криптозащита для госсистем', '', '', '', R.crypto, 'при необходимости']);
+  rows.push(['Пусковой резерв', '', 'Непредвиденные расходы, 10 %', '', '', '', R.cont, '']);
+  rows.push([], ['Итого под ключ', '', '', '', '', '', R.total, '']);
+  BLOCKS.forEach(b => rows.push(['в т. ч. ' + b.t, '', '', '', '', '', R.byBlk[b.id], '']));
+  download('Документы1_Жуковский_смета_' + SC[S.sc].n.replace(/\s+/g, '_') + '.csv', rows);
+}
+function exportPlan() {
+  const PL = plan(), rows = [['«Документы 1» · Жуковский · план платежей декабрь 2026 — февраль 2027'], [], ['Статья', 'Декабрь 2026', 'Январь 2027', 'Февраль 2027', 'Итого']];
+  PL.series.forEach(s => rows.push([s.n, s.v[0], s.v[1], s.v[2], s.v[0] + s.v[1] + s.v[2]]));
+  STAFF.concat(SUPPORT).forEach((r, k) => { const v = k < STAFF.length ? PL.staff[k] : PL.sup[k - STAFF.length]; rows.push(['  ФОТ: ' + r.n, v[0], v[1], v[2], v[0] + v[1] + v[2]]); });
+  rows.push(['OPEX', PL.opex[0], PL.opex[1], PL.opex[2], PL.opex[0] + PL.opex[1] + PL.opex[2]]);
+  rows.push(['Итого платежей', PL.tot[0], PL.tot[1], PL.tot[2], PL.tot[0] + PL.tot[1] + PL.tot[2]]);
+  download('Документы1_Жуковский_план_3_месяца.csv', rows);
+}
+
+/* ---------- Отрисовка ---------- */
+function render() {
+  const R = calc(S.sc), PL = plan();
+  renderSide(R, PL);
+  $('capexScen').textContent = SC[S.sc].n.toLowerCase() + ', ' + R.D.seats + ' ' + plural(R.D.seats, 'место', 'места', 'мест');
+  $('est').innerHTML = capexHtml(R);
+  $('o-len').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.O.len)));
+  const allOpen = BLOCKS.every(b => S.open[b.id]) && SECS.every(s => S.open[s.id]);
+  $('expAll').textContent = allOpen ? 'Свернуть всё' : 'Развернуть всё';
+  planChart(PL);
+  $('planTable').innerHTML = planTable(PL);
+  renderLayout(R);
+}
+function setTab(t, focus) {
+  const ids = ['capex', 'plan', 'layout', 'road'];
+  if (ids.indexOf(t) < 0) t = 'capex';
+  S.tab = t;
+  ids.forEach(function (k) {
+    const b = $('t-' + k), on = k === t;
+    b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+    $('p-' + k).hidden = !on;
+  });
+  if (focus) $('t-' + t).focus();
+  save();
+}
+
+/* ---------- События ---------- */
+$('side').addEventListener('click', function (e) {
+  const sb = e.target.closest('button[data-sc]');
+  if (sb) { S.sc = sb.dataset.sc; save(); render(); return; }
+  const b = e.target.closest('button[data-k]');
+  if (!b || b.disabled) return;
+  const k = b.dataset.k, def = K2.concat(K1).find(x => x.k === k), c = cur(), d = Number(b.dataset.d);
+  const nv = Math.min(def.lim[1], Math.max(def.lim[0], c[k] + d));
+  if (d > 0 && K2.indexOf(def) >= 0 && derive(c, 0).seats >= SEATS_MAX) return;
+  c[k] = nv; save(); render();
+  const again = document.querySelector('#side button[data-k="' + k + '"][data-d="' + b.dataset.d + '"]');
+  if (again && !again.disabled) again.focus();
+});
+$('o-win').addEventListener('change', function () { S.O.win = this.value; save(); render(); });
+['rPoint', 'rHall'].forEach(function (k) {
+  $('r-' + k).addEventListener('input', function () { S.R[k] = Number(this.value); save(); render(); });
+});
+$('reset').addEventListener('click', function () { S.cfg = defCfg(); S.O = Object.assign({}, ODEF); S.R = Object.assign({}, RDEF); S.X = {}; save(); render(); });
+$('o-len').addEventListener('click', function (e) { const b = e.target.closest('button[data-v]'); if (!b) return; S.O.len = b.dataset.v; save(); render(); });
+function toggleFrom(e) {
+  const tr = e.target.closest('[data-tg]');
+  if (!tr) return false;
+  const id = tr.dataset.tg; S.open[id] = !S.open[id]; render();
+  const again = document.querySelector('[data-tg="' + id + '"]'); if (again) again.focus();
+  return true;
+}
+$('est').addEventListener('click', function (e) {
+  const x = e.target.closest('input[data-x]');
+  if (x) { S.X[x.dataset.x] = x.checked; save(); render(); return; }
+  toggleFrom(e);
+});
+$('planTable').addEventListener('click', toggleFrom);
+['est', 'planTable'].forEach(function (id) {
+  $(id).addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-tg]')) { e.preventDefault(); toggleFrom(e); } });
+});
+$('expAll').addEventListener('click', function () {
+  const allOpen = BLOCKS.every(b => S.open[b.id]) && SECS.every(s => S.open[s.id]);
+  BLOCKS.forEach(b => { S.open[b.id] = !allOpen; }); SECS.forEach(s => { S.open[s.id] = !allOpen; });
+  render();
+});
+$('xlsCapex').addEventListener('click', exportCapex);
+$('xlsPlan').addEventListener('click', exportPlan);
+$('tabs').addEventListener('click', function (e) { const b = e.target.closest('[role="tab"]'); if (b) setTab(b.id.slice(2)); });
+$('tabs').addEventListener('keydown', function (e) {
+  const ids = ['capex', 'plan', 'layout', 'road'], i = ids.indexOf(S.tab);
+  if (e.key === 'ArrowRight') { e.preventDefault(); setTab(ids[(i + 1) % 4], true); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); setTab(ids[(i + 3) % 4], true); }
+});
+$('checks').addEventListener('change', function (e) { const x = e.target.closest('input[data-q]'); if (!x) return; S.q[x.dataset.q] = x.checked; save(); renderChecks(); });
+/* подсказки на графике */
+const tip = $('tip');
+function showTip(el, cx, cy) {
+  const box = el.closest('.chartbox').getBoundingClientRect();
+  tip.innerHTML = '<b>' + esc(el.dataset.tip).replace(' — ', '</b> — ');
+  tip.hidden = false;
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.min(box.width - tw - 8, Math.max(8, cx - box.left - tw / 2)) + 'px';
+  tip.style.top = (cy - box.top - 42) + 'px';
+}
+$('planChart').addEventListener('mousemove', function (e) { const el = e.target.closest('.sg'); if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true; });
+$('planChart').addEventListener('mouseleave', function () { tip.hidden = true; });
+$('planChart').addEventListener('focusin', function (e) { const el = e.target.closest('.sg'); if (!el) return; const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); });
+$('planChart').addEventListener('focusout', function () { tip.hidden = true; });
+/* 3D-модель */
+let lastFocus = null;
+$('open3d').addEventListener('click', function () {
+  lastFocus = this;
+  const f = $('walkF'); if (!f.src) f.src = 'zia-walk2.html';
+  $('walk').hidden = false; $('walkX').focus();
+});
+function closeWalk() { $('walk').hidden = true; if (lastFocus) lastFocus.focus(); }
+$('walkX').addEventListener('click', closeWalk);
+$('walk').addEventListener('click', function (e) { if (e.target === this) closeWalk(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('walk').hidden) closeWalk(); });
+/* тема */
+const root = document.documentElement;
+try { const t = localStorage.getItem('d1-theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch (e) { /* без сохранения */ }
+$('theme').addEventListener('click', function () {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('d1-theme', root.dataset.theme); } catch (e) { /* без сохранения */ }
+});
+
+renderRoad();
+renderChecks();
+render();
+setTab(location.hash ? location.hash.slice(1) : S.tab);
+})();
+</script>
+</body>
+</html>
